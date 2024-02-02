@@ -50,7 +50,7 @@ Mod Users are not able to create custom ItemFilterMaps that use keys not already
 
 Mod Users can create their own ItemFilterMaps using existing keys, however. The following keys are known by AIM natively (case-sensitive) - refer to any third-party mod's documentation for their supported keys:
 - Run on every item:
-  - Tags, using `Ext.Entity.Tag.Tags` and translated using from Human Readable to UUID via `Ext.StaticData`.
+  - Tags, using `Ext.Entity.Tag.Tags` and translated from Human Readable (e.g. `CONSUMABLE`) to UUID via `Ext.StaticData`.
   - Roots, using the rootTemplate GUIDSTRING
   - RootPartial, leverages Lua's string.find on the rootTemplate GUIDSTRING (for those items that all belong to one category, but don't have a Tag or other Entity value to identify them as such, e.g. Books (WHY DO BOOKS AND SCROLLS HAVE THE SAME TAGS LARIAN щ(゜ロ゜щ))
 - Conditional
