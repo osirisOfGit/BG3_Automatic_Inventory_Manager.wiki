@@ -154,7 +154,11 @@ Making the final result for the in-memory ItemFilterMaps being:
 }
 ```
 
-PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be fleshed out more to ensure that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
+Or, to use a diagram that would make railroad designers proud (or give them an aneurysm):
+![Preset Merge Diagram](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/da98fb5c-ec79-4271-a2d2-fb7483c59529)
+
+
+PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be a more complicated merge to ensure that it supports current and future PreFilter formats, and that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
 
 </details>
 
