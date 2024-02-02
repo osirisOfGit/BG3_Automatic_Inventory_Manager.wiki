@@ -30,8 +30,123 @@ To help compensate for the lack of customizability, Mod Users are not only able 
 
 | Property Name (case sensitive) | Description | AIM Interactions| 
 |--------------|-----------|-----------|
-| PRESETS_DIR | Represents the directory where all presets live. Can't think of a valid reason to change this, but exposing anyway. Defaults to `presets` | AIM will not overwrite this value once it's been initialized |
-| FILTERS_PRESETS | Documents the known presets and all ItemFilterMaps that are registered to that preset (corresponding to the .json files within that preset's directory) | Any mod-added presets (including AIM defaults) can and will be completely overwritten by AIM at any point - no customizations will be preserved. Any user-added presets will be preserved under all circumstances (unless the provided JSON is invalid and can't be read) |
-| ACTIVE_FILTERS | Documents which presets and which of their associated ItemFilterMaps to load - order matters, and any presets specified earlier in the list will be given higher priority if any filters are duplicated. More info below. | AIM will not overwrite this value after it has been initialized - will default to `AIM-Migrated-Custom-Filter-Preset` if a 1.x `filters/` directory has been migrated, otherwise `Automatic_Inventory_Manager-All-Defaults` |
+| PRESETS_DIR | Represents the directory where all presets live. Can't think of a valid reason to change this, but exposing anyway. Defaults to `presets`. The config key and all values are case-sensitive. | AIM will not overwrite this value once it's been initialized |
+| FILTERS_PRESETS | Documents the known presets and all ItemFilterMaps that are registered to that preset (corresponding to the .json files within that preset's directory). The config key and all values are case-sensitive.| Any mod-added presets (including AIM defaults) can and will be completely overwritten by AIM at any point (AIM reinitializes each save load) - no customizations will be preserved. Any user-added presets will be preserved under all circumstances (unless the provided JSON is invalid and can't be read) |
+| ACTIVE_FILTERS | Documents which presets and which of their associated ItemFilterMaps to load (use value `"ALL"` to load all registered ItemFilterMaps) - order matters, and any presets specified earlier in the list will be given higher priority if any filters are duplicated. More info below. The config key and all values are case-sensitive. | AIM will not overwrite this value after it has been initialized - will default to `AIM-Migrated-Custom-Filter-Preset` if a 1.x `filters/` directory has been migrated, otherwise `Automatic_Inventory_Manager-All-Defaults` |
+
+#### ACTIVE_PRESET Merging Behavior
+This config follows a first-come, first-serve merge model, but only at the Filter and PreFilter (lowest) level, meaning Presets specified earlier in the list will be given higher priority when resolving duplicates than those later in the list - otherwise, all ItemFilterMaps are merged together and stored in memory (reloaded on each save load).
+
+
+<details>
+<summary>Example Scenario</summary>
+
+Say you have the following presets registered:
+
+```json
+"FILTERS_PRESETS" : 
+{
+	"A_Preset" : 
+	[
+		"Roots",
+		"Weapons",
+                "Armor"
+	],
+	"B_Preset" : 
+	[
+		"Equipment",
+		"Roots"
+	]
+}
+```
+
+`A_Preset` has the following entry in `presets/A_Preset/Roots.json`:
+
+```json
+{
+	"LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f" : 
+	{
+		"Filters" : 
+		[
+			"1": {
+				"CompareStategy" : "HIGHER",
+				"TargetStat" : "STACK_AMOUNT"
+			}
+		]
+	}
+}
+```
+
+and `B_Preset` has the following entry in `presets/B_Preset/Roots.json`:
+```json
+{
+	"LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f" : 
+	{
+		"Filters" : 
+		[
+                        "1": {
+				"CompareStategy" : "LOWER",
+				"TargetStat" : "STACK_AMOUNT"
+			},
+			"2": {
+				"CompareStategy" : "HIGHER",
+				"TargetStat" : "STACK_AMOUNT"
+			},
+                        "3": {
+				"Target" : "originalTarget"
+			}
+		]
+	}
+}
+```
+
+and the `ACTIVE_PRESETS` config set to:
+
+```json
+"ACTIVE_PRESETS" : 
+{
+	"B_Preset" : 
+	[
+		"ALL"
+	],
+	"A_Preset" : 
+	[
+		"Roots",
+		"Weapons"
+	],
+}
+```
+(`B_Preset` is set first to demonstrate that it's placement, not naming, that matters)
+
+AIM will process `B_Preset` first and load all registered ItemFilterMap files into memory - in this scenario, `"Equipment", "Roots"`
+
+AIM will then process `A_Preset` - it will load `Weapons` without issue, as that ItemFilterMap hasn't been registered yet, but will kick off a merge operation upon processing the `Roots.json`. This operation will perform the following evaluations:
+1. Compares the entries in `A_Preset/Roots.json` to `B_Preset/Roots.json` and determines that they have an identical ItemFilter key: `LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f` 
+1. Begins processing each Filter within `Preset_A`'s `LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f` ItemFilter
+1. Priority 1 will set to priority 2 and added to the in-memory ItemFilterMap, as there was no existing filter with the same content, but `Preset_B`'s filter was already set to Priority 1
+1. Priority 2 will be ignored, as the CompareFilter is identical to the existing Priority 1 filter from `Preset_B/Roots.json`
+1. Priority 3 will be set to priority 3 as there was no existing duplicate and no other Filters set to Priority 3
+
+Leaving the ultimate result for the Roots ItemFilterMap being:
+```json 
+		"Filters" : 
+		[
+                        "1": {
+				"CompareStategy" : "HIGHER",
+				"TargetStat" : "STACK_AMOUNT"
+			},
+			"2": {
+				"CompareStategy" : "LOWER",
+				"TargetStat" : "STACK_AMOUNT"
+			},
+                        "3": {
+				"Target" : "originalTarget"
+			}
+		]
+```
+
+PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be fleshed out more to ensure that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
+
+</details>
 
 ## Adding Custom Presets
