@@ -155,6 +155,7 @@ Making the final result for the in-memory ItemFilterMaps being:
 ```
 
 Or, to use a diagram that would make railroad designers proud (or give them an aneurysm):
+(You can right-click -> open in new tab for a bigger image)
 ![Preset Merge Diagram](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/da98fb5c-ec79-4271-a2d2-fb7483c59529)
 
 
