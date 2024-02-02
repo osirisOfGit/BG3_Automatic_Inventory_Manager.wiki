@@ -161,7 +161,7 @@ Or, to use a diagram that would make railroad designers proud (or give them an a
 
 ## Adding Custom Presets
 
-Third-party mods can add their own presets via AIM's API - see [the Sample Mod's _CustomItemMap.lua file](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_CustomItemMap.lua)
+Third-party mods can add their own presets via AIM's API - see [any of the the Sample Mod's implementations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/)
 
 Users can easily add their own presets by doing the following steps (order is irrelevant, just complete them all before loading a save):
 
