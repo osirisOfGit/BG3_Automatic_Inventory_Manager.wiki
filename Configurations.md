@@ -167,5 +167,10 @@ PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that a
 Users can easily add their own presets by doing the following steps (order is irrelevant, just complete them all before loading a save):
 
 - Add a new entry to the config.json `PRESETS.FILTERS_PRESETS` property, specifying the name of your preset and the ItemFilterMap keys you'll be registering, which are exactly the name of the .json files you'll be creating under the `{PRESETS.PRESETS_DIR}/{Your Preset Name}/` directory.
-- Create your new ItemFilterMap .json files under the `{PRESETS.PRESETS_DIR}/{Your Preset Name}/` directory - for example, if your preset name is `MyCustomPreset_Numero1` and `PRESETS.PRESETS_DIR` is the default of `presets`, then you'll be using `%localappdata%/Larian Studios/Baldur's Gate 3/Script Extender/Automatic_Inventory_Manager/presets/MyCustomPreset_Numero1/` - case-sensitive (there aren't any directory traversal utilities natively available that I can find)
-- If you want to use it in a game, add it to the `PRESETS.ACTIVE_PRESETS` array, keeping in mind the Merge behavior 
+- Create your new ItemFilterMap .json files under the `{PRESETS.PRESETS_DIR}/{Your Preset Name}/` directory - for example, if your preset name is `MyCustomPreset_1` and `PRESETS.PRESETS_DIR` is the default of `presets`, then you'll be using `%localappdata%/Larian Studios/Baldur's Gate 3/Script Extender/Automatic_Inventory_Manager/presets/MyCustomPreset_1/` - case-sensitive (there aren't any directory traversal utilities natively available that I can find)
+- If you want to use it in a game, add it to the `PRESETS.ACTIVE_PRESETS` array, keeping in mind [the filter merge behavior](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#active_preset-merging-behavior) 
+
+Example:
+
+![image](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/eaa79fc7-63d7-425f-8cec-89fd949c511f)
+
