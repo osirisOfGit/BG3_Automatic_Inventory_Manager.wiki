@@ -18,7 +18,7 @@ From the Mod User's perspective, there are three categories of Presets:
 - Presets created by third-party mods
 - Presets created by the mod user
 
-## Preset Customization (or lack thereof)
+## Preset Customization
 
 Only presets created by the user themselves can/should be customized - any presets added by mods, including the AIM defaults, are intended to be controlled entirely by the mod that added them, to ensure mod users can get the latest updates without fear of losing any customizations (as merging in these tables would be heinously complicated and destructively error-prone). AIM will reinitialize its default presets on every save load - when third-party mods reinitialize theirs is up to them.
 
