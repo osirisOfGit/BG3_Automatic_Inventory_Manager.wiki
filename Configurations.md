@@ -68,22 +68,6 @@ Say you have the following presets registered:
 	{
 		"Filters" : 
 		[
-			"1": {
-				"CompareStategy" : "HIGHER",
-				"TargetStat" : "STACK_AMOUNT"
-			}
-		]
-	}
-}
-```
-
-and `B_Preset` has the following entry in `presets/B_Preset/Roots.json`:
-```json
-{
-	"LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f" : 
-	{
-		"Filters" : 
-		[
                         "1": {
 				"CompareStategy" : "LOWER",
 				"TargetStat" : "STACK_AMOUNT"
@@ -94,6 +78,22 @@ and `B_Preset` has the following entry in `presets/B_Preset/Roots.json`:
 			},
                         "3": {
 				"Target" : "originalTarget"
+			}
+		]
+	}
+}
+```
+
+`B_Preset` has the following entry in `presets/B_Preset/Roots.json`:
+```json
+{
+	"LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f" : 
+	{
+		"Filters" : 
+		[
+			"1": {
+				"CompareStategy" : "HIGHER",
+				"TargetStat" : "STACK_AMOUNT"
 			}
 		]
 	}
@@ -127,22 +127,31 @@ AIM will then process `A_Preset` - it will load `Weapons` without issue, as that
 1. Priority 2 will be ignored, as the CompareFilter is identical to the existing Priority 1 filter from `Preset_B/Roots.json`
 1. Priority 3 will be set to priority 3 as there was no existing duplicate and no other Filters set to Priority 3
 
-Leaving the ultimate result for the Roots ItemFilterMap being:
-```json 
-		"Filters" : 
-		[
-                        "1": {
-				"CompareStategy" : "LOWER",
-				"TargetStat" : "STACK_AMOUNT"
-			},
-			"2": {
-				"CompareStategy" : "HIGHER",
-				"TargetStat" : "STACK_AMOUNT"
-			},
-                        "3": {
-				"Target" : "originalTarget"
-			}
-		]
+Making the final result for the in-memory ItemFilterMaps being:
+```json
+{
+	"Weapons": {...},
+	"Equipment": {...},
+	"Roots:" {
+		"LOOT_Gold_A_1c3c9c74-34a1-4685-989e-410dc080be6f" : 
+		{
+			"Filters" : 
+			[
+				"1": {
+					"CompareStategy" : "HIGHER", -- From Preset_B
+					"TargetStat" : "STACK_AMOUNT"
+				},
+				"2": {
+					"CompareStategy" : "LOWER", -- From Preset_A
+					"TargetStat" : "STACK_AMOUNT"
+				},
+				"3": {
+					"Target" : "originalTarget" -- From Preset_A
+				}
+			]
+		}
+	}
+}
 ```
 
 PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be fleshed out more to ensure that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
