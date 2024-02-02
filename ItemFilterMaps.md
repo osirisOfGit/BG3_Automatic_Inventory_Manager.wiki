@@ -165,7 +165,7 @@ classDiagram
     note for Target "GUIDSTRING represents a party member, i.e. S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12, or container"
   ```
 
-For example, Tags contains the following entries:
+For example, `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` contains the following entries:
 ```json
 	"CAMPSUPPLIES" : 
 	{
