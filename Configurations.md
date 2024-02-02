@@ -1,3 +1,5 @@
+Configurations are generated at `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager` - this contains the config.json, log.txt, and all the presets.
+
 # Available Configurations
 
 | Property Name (case sensitive) | value(s) | default | 
