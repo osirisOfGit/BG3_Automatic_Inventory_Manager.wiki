@@ -221,4 +221,30 @@ If you want a targetFilter that sends any items with the root `ALCH_Solution_Eli
 The inclusion of `RespectEligibility` makes it so Shadowheart is no longer the sole recipient of the item after she receives 2 of them, spreading them out across the rest of the party until everyone has 2, at which point she will start receiving them again. If you remove `RespectEligibility`, ShadowHeart will always receive the item, no matter what.  
 
 
-## Pre-Filters
+### Customizing Filters
+Mod users can only use the provided filter fields and values provided above - otherwise AIM wouldn't know how to process them; however, new FilterProcessors (either with entirely new fields, or new TargetStats for CompareFilters) can be added by third-party mods via AIM's API - see the [Sample Mod's _CustomFilters.lua file](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_CustomFilters.lua)
+
+## PreFilters
+These serve as Filters that pre-filter out partyMembers before the Filters are executed. There are two kinds of PreFilters:
+- Per-Stack - executes before the entire stack of items are processed, as the result wouldn't change between items in the stack
+  - `EXCLUDE_PARTY_MEMBERS` - list of party members to exclude from processing. If all members are specified, then it will be ignored. (AIM only filters out active party members, so you can specify inactive ones without affecting the result)
+- Per-Item - executes on each item on the stack, as the result could change between each iteration
+  - `ENCUMBRANCE` - automatically applied to every ItemFilter, will filter out each party member that would enter the Encumbered state if they receive the item. If all party members would become encumbered, then nobody is filtered out.
+  - `STACK_LIMIT` - Filters out any party members that have the specified amount or more of the item in their inventory
+
+Sample:
+```json
+"HEALING_POTION" : 
+{
+	"Filters" : [...],
+	"PreFilters" : 
+	{
+		"STACK_LIMIT" : 2,
+                "EXCLUDE_PARTY_MEMBERS": ["S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12", "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679"]
+	}
+},
+
+```
+
+### Customizing PreFilters
+Custom Per-Stack and Per-Item PreFilters can be added by mods via AIM's API - see [the Sample Mod's _CustomPrefilters.lua file](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_CustomPreFilters.lua)
