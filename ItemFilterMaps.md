@@ -1,5 +1,5 @@
 # ItemFilterMaps
-Each directory in `{PRESETS.PRESET_DIR}`/{Preset Name}/` contains one or more.json file representing Lua tables (known internally as ItemFilterMaps) with the following structure:
+Each directory in `{PRESETS.PRESET_DIR}/{Preset Name}/` contains one or more.json file representing Lua tables (known internally as ItemFilterMaps) with the following structure:
 ```
 {
   "ITEM_KEY": {
