@@ -132,11 +132,11 @@ Leaving the ultimate result for the Roots ItemFilterMap being:
 		"Filters" : 
 		[
                         "1": {
-				"CompareStategy" : "HIGHER",
+				"CompareStategy" : "LOWER",
 				"TargetStat" : "STACK_AMOUNT"
 			},
 			"2": {
-				"CompareStategy" : "LOWER",
+				"CompareStategy" : "HIGHER",
 				"TargetStat" : "STACK_AMOUNT"
 			},
                         "3": {
