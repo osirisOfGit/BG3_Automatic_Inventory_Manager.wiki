@@ -37,6 +37,7 @@ To help compensate for the lack of customizability, Mod Users are not only able 
 #### ACTIVE_PRESET Merging Behavior
 This config follows a first-come, first-serve merge model, but only at the Filter and PreFilter (lowest) level, meaning Presets specified earlier in the list will be given higher priority when resolving duplicates than those later in the list - otherwise, all ItemFilterMaps are merged together and stored in memory (reloaded on each save load).
 
+PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be a more complicated merge to ensure that it supports current and future PreFilter formats, and that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
 
 <details>
 <summary>Example Scenario</summary>
@@ -157,8 +158,6 @@ Making the final result for the in-memory ItemFilterMaps being:
 Or, to use a diagram that would make railroad designers proud (or give them an aneurysm):
 (You can right-click -> open in new tab for a bigger image)
 ![Preset Merge Diagram](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/b65c544b-8278-4ce6-8432-494753257ed3)
-
-PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be a more complicated merge to ensure that it supports current and future PreFilter formats, and that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
 
 </details>
 
