@@ -1,0 +1,1 @@
+| [Nexus Mods Page](https://www.nexusmods.com/baldursgate3/mods/6163) | [API LuaDocs Reference](https://osirisofgit.github.io/BG3_Automatic_Inventory_Manager) | [Norbyte's ScriptExtender](https://github.com/Norbyte/bg3se)| [ShinyHobo's Modders Multitool](https://github.com/ShinyHobo/BG3-Modders-Multitool)
