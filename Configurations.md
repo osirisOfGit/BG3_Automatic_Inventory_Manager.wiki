@@ -30,7 +30,7 @@ To help compensate for the lack of customizability, Mod Users are not only able 
 
 | Property Name (case sensitive) | Description | AIM Interactions| 
 |--------------|-----------|-----------|
-| PRESETS_DIR | Represents the directory where all presets live. Can't think of a valid reason to change this, but exposing anyway. Defaults to `presets`. The config key and all values are case-sensitive. | AIM will not overwrite this value once it's been initialized |
+| PRESETS_DIR | Represents the directory under AIM's ScriptExtender folder (`%localappdata%/Larian Studios/Baldur's Gate 3/Script Extender/Automatic_Inventory_Manager`) where all presets live. Can't think of a valid reason to change this, but exposing anyway. Defaults to `presets`. The config key and all values are case-sensitive. | AIM will not overwrite this value once it's been initialized |
 | FILTERS_PRESETS | Documents the known presets and all ItemFilterMaps that are registered to that preset (corresponding to the .json files within that preset's directory). The config key and all values are case-sensitive.| Any mod-added presets (including AIM defaults) can and will be completely overwritten by AIM at any point (AIM reinitializes each save load) - no customizations will be preserved. Any user-added presets will be preserved under all circumstances (unless the provided JSON is invalid and can't be read) |
 | ACTIVE_FILTERS | Documents which presets and which of their associated ItemFilterMaps to load (use value `"ALL"` to load all registered ItemFilterMaps) - order matters, and any presets specified earlier in the list will be given higher priority if any filters are duplicated. More info below. The config key and all values are case-sensitive. | AIM will not overwrite this value after it has been initialized - will default to `AIM-Migrated-Custom-Filter-Preset` if a 1.x `filters/` directory has been migrated, otherwise `Automatic_Inventory_Manager-All-Defaults` |
 
@@ -156,11 +156,16 @@ Making the final result for the in-memory ItemFilterMaps being:
 
 Or, to use a diagram that would make railroad designers proud (or give them an aneurysm):
 (You can right-click -> open in new tab for a bigger image)
-![Preset Merge Diagram](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/da98fb5c-ec79-4271-a2d2-fb7483c59529)
-
+![Preset Merge Diagram](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/b65c544b-8278-4ce6-8432-494753257ed3)
 
 PreFilters take a more all-or-nothing approach (as of 2.0.0), which means that any PreFilters in `Preset_A` will be completely ignored if `Preset_B` already registered a PreFilter with the same key - needs to be a more complicated merge to ensure that it supports current and future PreFilter formats, and that merging multiple ItemFilters together won't automatically result in prefiltering out everyone in the party.
 
 </details>
 
 ## Adding Custom Presets
+
+Users can easily add their own presets by doing the following steps (order is irrelevant, just complete them all before loading a save):
+
+- Add a new entry to the config.json `PRESETS.FILTERS_PRESETS` property, specifying the name of your preset and the ItemFilterMap keys you'll be registering, which are exactly the name of the .json files you'll be creating under the `{PRESETS.PRESETS_DIR}/{Your Preset Name}/` directory.
+- Create your new ItemFilterMap .json files under the `{PRESETS.PRESETS_DIR}/{Your Preset Name}/` directory - for example, if your preset name is `MyCustomPreset_Numero1` and `PRESETS.PRESETS_DIR` is the default of `presets`, then you'll be using `%localappdata%/Larian Studios/Baldur's Gate 3/Script Extender/Automatic_Inventory_Manager/presets/MyCustomPreset_Numero1/` - case-sensitive (there aren't any directory traversal utilities natively available that I can find)
+- If you want to use it in a game, add it to the `PRESETS.ACTIVE_PRESETS` array, keeping in mind the Merge behavior 
