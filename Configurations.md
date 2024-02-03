@@ -175,3 +175,22 @@ Example (right-click -> open image in new tab for better view):
 
 ![image](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/eaa79fc7-63d7-425f-8cec-89fd949c511f)
 
+# Blacklisting Items and Templates
+An `ItemBlackList.json` file is generated alongside the `config.json` - this file allows mod users and third-party mods to add Item and RootTemplate UUIDs that should be ignored by AIM in all circumstances. AIM will never reset this file, and will handle merging entries created by mod users and third-party mods (removing duplicates)
+
+Example Content:
+```json
+{
+	"Items" : 
+	[
+		"ALCH_Solution_Oil_Poison-05823919-1ffa-4e6e-a7f4-853ea76aae36"
+	],
+	"RootTemplates" : 
+	[
+		"ALCH_Solution_Oil_Combustion-bb750807-895b-468d-81e1-4378797d11ca"
+	]
+}
+```
+
+
+Third-party mods should refer to [the Sample Mod's _ItemBlacklist.lua](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_ItemBlacklist.lua)
