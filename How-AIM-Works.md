@@ -232,6 +232,8 @@ These serve as Filters that pre-filter out partyMembers before the Filters are e
   - `ENCUMBRANCE` - automatically applied to every ItemFilter, will filter out each party member that would enter the Encumbered state if they receive the item. If all party members would become encumbered, then nobody is filtered out.
   - `STACK_LIMIT` - Filters out any party members that have the specified amount or more of the item in their inventory
 
+If either type of PreFilter filters out all eligible party members, then the result will be ignored and the last state used.
+
 Sample:
 ```json
 "HEALING_POTION" : 
