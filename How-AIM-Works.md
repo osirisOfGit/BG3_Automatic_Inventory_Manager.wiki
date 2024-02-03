@@ -46,7 +46,7 @@ This is done for the following reasons:
 ```
 
 ## Creating Custom ItemFilterMaps
-Mod Users are not able to create custom ItemFilterMaps that use keys not already known by AIM or a third-party mod using AIM's API, as AIM would not know what aspect of the item to use to perform the lookup (i.e. tag, itemUUID, rootTemplateUUID) - therefore, in order to create a new ItemFilterMap key, AIM's API must be used - refer to [the sample mod's _CustomItemMap.lua file](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_CustomItemMap.lua)
+Mod Users are not able to create custom ItemFilterMaps that use keys not already known by AIM or a third-party mod using AIM's API, as AIM would not know what aspect of the item to use to perform the lookup (i.e. tag, itemUUID, rootTemplateUUID) - therefore, in order to create a new ItemFilterMap key, AIM's API must be used - refer to [the sample mod's _CustomItemFilterMap.lua file](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_CustomItemFilterMap.lua)
 
 Mod Users can create their own ItemFilterMaps using existing keys, however. The following keys are known by AIM natively (case-sensitive) - refer to any third-party mod's documentation for their supported keys:
 - Run on every item:
