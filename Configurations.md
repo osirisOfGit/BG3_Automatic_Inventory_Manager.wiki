@@ -259,6 +259,8 @@ The content of the `MOD` object is technically up to the mod that generates the 
 ```
 
 ### Examples
+(right click -> open in new tab for a bigger image) 
+
 ![Entity Property Recorder - Char example](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/c80385f2-b45f-4669-8850-68ccb35eff70)
 
 ![Entity Property Recorder - Equipment example](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/580b2b3d-4e18-4563-b63f-2d90077a418e)
