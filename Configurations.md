@@ -11,6 +11,7 @@ Configurations are generated at `%localappdata%\Larian Studios\Baldur's Gate 3\S
 | SORT_ITEMS_DURING_COMBAT | `1` if you want any items that you pick up while combat is active to be sorted<br/>`0` otherwise. Example of this being helpful is if you're forceably disarmed and don't want the weapon to be sorted when you pick it up | 0 |
 | SORT_CONSUMABLE_ITEMS_ON_USE_DURING_COMBAT | `1` if you want any items that you use while combat is active, and that have the `CONSUMABLE` TAG, to be sorted.<br/>`0` otherwise | 0 |
 | PRESETS | See https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading | - ACTIVE_PRESETS: `{}` <br/> - FILTERS_PRESETS: `{}` (populated at runtime by AIM) <br/> - PRESETS_DIR: `"presets"`|
+| RECORD_APPLICABLE_ENTITY_PROPS | See [Configuration#entity-property-recorder](#entity-property-recorder)<br/>`1` to enable<br/>`0` otherwise | `0`|
 
 # Presets
 Version 2.0.0 introduces the concepts of Presets - groups of ItemFilterMaps that can be selectively merged together to form your ideal configuration for whatever game you're playing.
@@ -176,7 +177,7 @@ Example (right-click -> open image in new tab for better view):
 ![image](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/eaa79fc7-63d7-425f-8cec-89fd949c511f)
 
 # Blacklisting Items and Templates
-An `ItemBlackList.json` file is generated alongside the `config.json` - this file allows mod users and third-party mods to add Item and RootTemplate UUIDs that should be ignored by AIM in all circumstances. AIM will never reset this file, and will handle merging entries created by mod users and third-party mods (removing duplicates)
+An `ItemBlackList.json` file is generated alongside the `config.json` - this file allows mod users and third-party mods to add Item and RootTemplate UUIDs (partial or full) that should be ignored by AIM in all circumstances. AIM will never reset this file, and will handle merging entries created by mod users and third-party mods (removing duplicates)
 
 Example Content:
 ```json
@@ -187,10 +188,77 @@ Example Content:
 	],
 	"RootTemplates" : 
 	[
-		"ALCH_Solution_Oil_Combustion-bb750807-895b-468d-81e1-4378797d11ca"
+		"ALCH_Solution_Oil_Combustion-bb750807-895b-468d-81e1-4378797d11ca",
+                "Oil_Combustion"
 	]
 }
 ```
 
-
 Third-party mods should refer to [the Sample Mod's _ItemBlacklist.lua](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_ItemBlacklist.lua)
+
+# Entity Property Recorder
+Introduced in 2.1.0
+
+The new Config property `RECORD_APPLICABLE_ENTITY_PROPS` introduces a new helper within AIM - this helper looks at a given entity (either an item or a party member) and 'records' the properties that AIM, or any third-party mods that have registered recorders, knows it can use as part of its filtering logic, and save the entry in `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager\RecordedEntityProperties.json`. This file is loaded once on startup, then is fully replaced each time an entity is processed.
+
+AIM will run this process on each item that is eligible for processing (does not have the AIM_PROCESSED tag on it and isn't in the Blacklist) before it goes through the filtering process (e.g. was just picked up) - if you want to record an item that was already processed by AIM, simply drop the item and pick it back up again!
+AIM will also run this against the current party on each level load, or when a new party member is added.
+
+Third-party mods looking to register their own PropertyRecorders should reference [the SampleMod's _CustomFilters.lua](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/blob/master/Example/Mods/Mod_Using_AIM/ScriptExtender/Lua/_CustomFilters.lua)
+
+## Record Structure
+Each entity will have their own entry in `RecordedEntityProperties.json` with the following guaranteed structure:
+```json
+{
+	"ID" : 
+	{
+		"MOD" : 
+		{
+                    ...
+		}
+	},
+}
+```
+ID will be the GUIDSTRING of the character (e.g. `Elves_Female_High_Player_b17af403-fd62-01c1-2344-8c160c207926`) or the rootTemplate GUIDSTRING of the item being processed (e.g `CONS_Potion_Speed_ad9f3f24-d755-48b6-aa7b-c34da068209f`).
+
+Mod will be the name of the mod that registered the recorder function that contributed to this entry - this is done for clarity on what is natively applicable versus added by third-party mods.
+
+The content of the `MOD` object is technically up to the mod that generates the entry, but AIM uses and recommends the following structure:
+```json
+{
+	"ID" : 
+	{
+		"MOD" : 
+		{
+			"Property" : 
+			{
+				"Can Be Applied To" : 
+				{
+					"FilterFields" : 
+					[
+						...
+					],
+					"ItemFilterFields" : 
+					[
+						...
+					],
+					"ItemFilterMaps" : 
+					[
+						...
+					],
+					"PreFilterFields" : 
+					[
+						...
+					]
+				},
+				"Value" : ...
+			}
+		}
+	},
+}
+```
+
+### Examples
+![Entity Property Recorder - Char example](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/c80385f2-b45f-4669-8850-68ccb35eff70)
+
+![Entity Property Recorder - Equipment example](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/assets/3481973/580b2b3d-4e18-4563-b63f-2d90077a418e)
