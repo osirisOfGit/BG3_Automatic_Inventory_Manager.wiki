@@ -10,7 +10,7 @@ Configurations are generated at `%localappdata%\Larian Studios\Baldur's Gate 3\S
 | SORT_ITEMS_ON_FIRST_LOAD | `1` if you want to execute items when you load a campaign that hasn't had its items processed by AIM yet - once a campaign has been processed and saved, a PersistentVar will be used to prevent re-processing on every load afterwards<br/>`0` otherwise | 1 |
 | SORT_ITEMS_DURING_COMBAT | `1` if you want any items that you pick up while combat is active to be sorted<br/>`0` otherwise. Example of this being helpful is if you're forceably disarmed and don't want the weapon to be sorted when you pick it up | 0 |
 | SORT_CONSUMABLE_ITEMS_ON_USE_DURING_COMBAT | `1` if you want any items that you use while combat is active, and that have the `CONSUMABLE` TAG, to be sorted.<br/>`0` otherwise | 0 |
-| PRESETS | See https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading | - ACTIVE_PRESETS: `{}` <br/> - FILTERS_PRESETS: `{}` (populated at runtime by AIM) <br/> - PRESETS_DIR: `"presets"`|
+| PRESETS | See [Configurations#customizing-preset-loading](#customizing-preset-loading) | - ACTIVE_PRESETS: `{}` <br/> - FILTERS_PRESETS: `{}` (populated at runtime by AIM) <br/> - PRESETS_DIR: `"presets"`|
 | RECORD_APPLICABLE_ENTITY_PROPS | See [Configuration#entity-property-recorder](#entity-property-recorder)<br/>`1` to enable<br/>`0` otherwise | `0`|
 
 # Presets
