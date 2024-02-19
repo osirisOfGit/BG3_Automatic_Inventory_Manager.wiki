@@ -129,7 +129,7 @@ For example, `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` contai
 		}
 	},
 ```
-This uses two CompareFilters: the highest priority is Skill Type, the second highest is Stack Amount. When an item using the `LOCKPICK` tag is picked up, it will be processed by a FilterProcessor using this filter, which will first find the party member(s) with the highest SleightOfHand skill value - if multiple party members have the same highest value, then the amount of lockpicks in each party member's inventory will be compared and a winner chosen based on that.
+This uses two CompareFilters: the highest priority is Skill Type, the second highest is Stack Amount. When an item using the `LOCKPICKS` tag is picked up, it will be processed by a FilterProcessor using this filter, which will first find the party member(s) with the highest SleightOfHand skill value - if multiple party members have the same highest value, then the amount of lockpicks in each party member's inventory will be compared and a winner chosen based on that.
 
 So if your party is setup with the following data:
 | Party Member | Sleight Of Hand Skill | Number of Lockpicks in Inventory |
@@ -197,11 +197,11 @@ When any item with the tag `CAMPSUPPLIES` is processed, it will be sent straight
 
 When any item with the tag `SCROLL` is processed, it will first be run through the CompareFilter for STACK_AMOUNT, and if multiple party members hold the same amount of the scroll, or if nobody currently has this scroll in their inventory, then the character that originally picked up the item will be chosen (this is done to prevent the user from having to search for the scroll if nobody currently has one in their inventory)
 
-If you want a targetFilter that sends any items with the root `ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0` to either Shadowheart or the party member with the lowest stack, with a stack limit modifier, that would look like
+If you want a targetFilter that sends any items with the root `ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0` to either Shadowheart or the party member with the lowest stack, with a stack limit prefilter, that would look like
 ```json
 	"ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0" : 
 	{
-		"Modifiers" : 
+		"PreFilters" : 
 		{
 			"STACK_LIMIT" : 2
 		},
