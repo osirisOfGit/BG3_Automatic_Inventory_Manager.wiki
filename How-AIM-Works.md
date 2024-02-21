@@ -156,7 +156,7 @@ classDiagram
         Target required
         RespectEligibility optional - defaults to "false"
     }
-    note for TargetFilter "RespectEligibility only applies to targets that are party members - if set to 'true', it prevents AIM from sending to targets that were pre-filtered, i.e. by the STACK_LIMIT modifier."
+    note for TargetFilter "RespectEligibility only applies to targets that are party members \n- if set to 'true', it prevents AIM from sending to targets that were pre-filtered, \ni.e. by the STACK_LIMIT modifier."
     
     class Target {
         originalTarget that picked up the item
