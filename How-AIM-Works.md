@@ -229,13 +229,13 @@ Mod users can only use the provided filter fields and values provided above - ot
 ## PreFilters
 These serve as Filters that pre-filter out partyMembers before the Filters are executed. There are two kinds of PreFilters:
 - Per-Stack - executes before the entire stack of items are processed, as the result wouldn't change between items in the stack
-  - `EXCLUDE_PARTY_MEMBERS` - list of party members to exclude from processing. If all members are specified, then it will be ignored. (AIM only filters out active party members, so you can specify inactive ones without affecting the result)
+  - `EXCLUDE_PARTY_MEMBERS` - list of party members to exclude from processing. AIM only filters out active party members, so you can specify inactive ones without affecting the result
   - `EXCLUDE_CLASSES_AND_SUBCLASSES` - single string or array - check your EntityPropertyRecorder for values
 - Per-Item - executes on each item on the stack, as the result could change between each iteration
-  - `ENCUMBRANCE` - automatically applied to every ItemFilter, will filter out each party member that would enter the Encumbered state if they receive the item. If all party members would become encumbered, then nobody is filtered out.
+  - `ENCUMBRANCE` - automatically applied to every ItemFilter, will filter out each party member that would enter the Encumbered state if they receive the item.
   - `STACK_LIMIT` - Filters out any party members that have the specified amount or more of the item in their inventory
 
-If either type of PreFilter filters out all eligible party members, then the result will be ignored and the last state used.
+If any PreFilter filters out all eligible party members, then the result will be ignored and the last state used.
 
 Sample:
 ```json
