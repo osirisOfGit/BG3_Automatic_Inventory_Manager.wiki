@@ -94,6 +94,7 @@ classDiagram
         SKILL_TYPE requires TargetSubStat to be specified
         ABILITY_STAT requires TargetSubStat to be specified
         ARMOR_CLASS
+        IS_ONE_OF_CLASS_OR_SUBCLASS accepts a string or an array of strings
     }
 
     class CompareStrategy {
@@ -229,6 +230,7 @@ Mod users can only use the provided filter fields and values provided above - ot
 These serve as Filters that pre-filter out partyMembers before the Filters are executed. There are two kinds of PreFilters:
 - Per-Stack - executes before the entire stack of items are processed, as the result wouldn't change between items in the stack
   - `EXCLUDE_PARTY_MEMBERS` - list of party members to exclude from processing. If all members are specified, then it will be ignored. (AIM only filters out active party members, so you can specify inactive ones without affecting the result)
+  - `EXCLUDE_CLASSES_AND_SUBCLASSES` - single string or array - check your EntityPropertyRecorder for values
 - Per-Item - executes on each item on the stack, as the result could change between each iteration
   - `ENCUMBRANCE` - automatically applied to every ItemFilter, will filter out each party member that would enter the Encumbered state if they receive the item. If all party members would become encumbered, then nobody is filtered out.
   - `STACK_LIMIT` - Filters out any party members that have the specified amount or more of the item in their inventory
