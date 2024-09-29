@@ -109,7 +109,7 @@ classDiagram
 
     note for TargetSubStat "Enums from Norbyte's BG3Extender/IdeHelpers/ExtIdeHelpers.lua"
 ```
-[See here for TargetSubStat enums](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua)
+[See here for TargetSubStat enums](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua) (SkillId for SKILL_TYPE, AbilityId for ABILITY_TYPE)
 
 For example, `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` contains the following entry:
 ```json
