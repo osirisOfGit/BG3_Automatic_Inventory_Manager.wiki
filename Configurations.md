@@ -69,11 +69,11 @@ Say you have the following presets registered:
 		"Filters" : 
 		[
                         "1": {
-				"CompareStategy" : "LOWER",
+				"CompareStrategy" : "LOWER",
 				"TargetStat" : "STACK_AMOUNT"
 			},
 			"2": {
-				"CompareStategy" : "HIGHER",
+				"CompareStrategy" : "HIGHER",
 				"TargetStat" : "STACK_AMOUNT"
 			},
                         "3": {
@@ -92,7 +92,7 @@ Say you have the following presets registered:
 		"Filters" : 
 		[
 			"1": {
-				"CompareStategy" : "HIGHER",
+				"CompareStrategy" : "HIGHER",
 				"TargetStat" : "STACK_AMOUNT"
 			}
 		]
@@ -138,11 +138,11 @@ Making the final result for the in-memory ItemFilterMaps being:
 			"Filters" : 
 			[
 				"1": {
-					"CompareStategy" : "HIGHER", -- From Preset_B
+					"CompareStrategy" : "HIGHER", -- From Preset_B
 					"TargetStat" : "STACK_AMOUNT"
 				},
 				"2": {
-					"CompareStategy" : "LOWER", -- From Preset_A
+					"CompareStrategy" : "LOWER", -- From Preset_A
 					"TargetStat" : "STACK_AMOUNT"
 				},
 				"3": {
