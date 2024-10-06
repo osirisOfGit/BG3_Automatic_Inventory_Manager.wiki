@@ -87,14 +87,14 @@ Can be `LOWER` or `HIGHER`
 
 #### TargetStat
 
-| Possible Values            | Description                                                                 | Additional Fields            |
-|----------------------------|-----------------------------------------------------------------------------|------------------------------|
-| HEALTH_PERCENTAGE          | Health percentage of the party member                                       | None                         |
-| STACK_AMOUNT               | The amount of **that item's template**, not the original criteria, i.e. tag | Optional: `CalculateStackUsing`, which changes how the stack amount is calculated using any combination of `TAGS`, `ROOTS` (full or partial), and `EQUIPMENT_TYPES`. See [Customizing how STACK_AMOUNT is calculated](#customizing-how-stack_amount-is-calculated) |
-| PROFICIENCY                | As dictated by the item, i.e. SleightOfHand for lockpicks                   | None                         |
-| WEAPON_SCORE               | Using Osi.WeaponScore, does some math, I have no idea.                      | None                         |
-| WEAPON_ABILITY             | As dictated by the item, i.e. Strength or Dexterity                         | None                         |
-| HAS_TYPE_EQUIPPED          | Checks if the party member has a type equipped                              | None                         |
+| Possible Values            | Description                                                                      | Additional Fields            |
+|----------------------------|-----------------------------------------------------------------------------     |------------------------------|
+| HEALTH_PERCENTAGE          | Health percentage of the party member                                            | None                         |
+| STACK_AMOUNT               | The amount of **that item's template**, not the original criteria, i.e. tag      | Optional: `CalculateStackUsing`, which changes how the stack amount is calculated using any combination of `TAGS`, `ROOTS` (full or partial), `ARMOR_TYPES`, and `EQUIPMENT_TYPES`. See [Customizing how STACK_AMOUNT is calculated](#customizing-how-stack_amount-is-calculated) |
+| PROFICIENCY                | As dictated by the item, i.e. SleightOfHand for lockpicks                        | None                         |
+| WEAPON_SCORE               | Using Osi.WeaponScore, does some math, I have no idea.                           | None                         |
+| WEAPON_ABILITY             | As dictated by the item, i.e. Strength or Dexterity                              | None                         |
+| HAS_TYPE_EQUIPPED          | Checks if the party member has a type of weapon/armor/general equipment equipped | None                         |
 | SKILL_TYPE                 | Character skills, such as `SleightOfHand`, `Althetics`, etc.| Required: `TargetSubStat` [(SkillId)](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L804)      |
 | ABILITY_STAT               | Character stats, such as `Strength`, `Dexterity`, etc.| Required: `TargetSubStat` [(AbilityId)](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L684)    |
 | ARMOR_CLASS                | Armor class of the party member                                             | None                         |
@@ -147,7 +147,8 @@ By default, `STACK_AMOUNT` filters calculate the stack amount by the item's Root
 {
 	"Filters" : 
 	{
-		"1" : {
+      "1" : 
+      {
 			"CalculateStackUsing" : 
 			{
 				"TAGS" : 
@@ -165,6 +166,43 @@ By default, `STACK_AMOUNT` filters calculate the stack amount by the item's Root
 	}
 },
 ```
+
+This calculation will respect the ItemBlackList, but not the ContainerRoots section in the [ItemBlackList](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items-and-templates) - meaning, if you blacklist all items with the `FallenStar_Wifi_` RootTemplate, they won't be included in the caLculation,
+but if you only blacklist the container `"CONT_ISF_Container"` and not `FallenStar_Wifi_`, and the wifi potions are inside the ISF container, they will still be counted.
+
+`EQUIPMENT_TYPES` and `ARMOR_TYPES` also supports the value `SELF`, to say "Use the equipment type of the item being processed to calculate the stack amount" - An example of this is in `presets\Automatic_Inventory_Manager-All-Defaults\Weapons.json`
+
+`TAGS` and `ROOTS` don't support `SELF`, as `TAGS` have multiple, often generic values, and self `ROOTS` is already used when CalculateStackUsing isn't specified, so you can just make multiple filters. Check out `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` for examples.
+
+Keep in mind, Weapon and Armor types are pretty granular in this game - Spears are different from Javelins, and Chain Shirt is different from Scale Mail which is different from Half Plate. This is annoying or helpful depending on the nuances of each particular piece of equipment (metal vs non-metal for example).
+Grouping together similar types of armor/equipment will require more granular filters based on the relevant types, so that implementation is left to the user as it's fairly subjective depending on the playstyle. An example would be:
+
+```json
+Equipment.json
+
+{
+	"ChainShirt" : 
+	{
+		"Filters" : 
+		{
+			"1" : 
+			{
+				"CalculateStackUsing" : 
+				{
+					"ARMOR_TYPES" : 
+					[
+						"SELF", "ScaleMail", "HalfPlate"
+					]
+				},
+				"CompareStrategy" : "HIGHER",
+				"TargetStat" : "STACK_AMOUNT"
+			}
+		}
+	}
+}
+```
+
+but identical filters would need to be set up for ScaleMail and HalfPlate
 
 ### TargetFilters
 
@@ -199,7 +237,7 @@ Alternatively, you could do something like:
 	"Filters" : 
 	[
 		{
-			"CompareStategy" : "HIGHER",
+			"CompareStrategy" : "HIGHER",
 			"TargetStat" : "STACK_AMOUNT"
 		},
 		{
@@ -260,12 +298,12 @@ Sample:
 ```json
 "HEALING_POTION" : 
 {
- "Filters" : [...],
- "PreFilters" : 
- {
-  "STACK_LIMIT" : 2,
-                "EXCLUDE_PARTY_MEMBERS": ["S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12", "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679"]
- }
+  "Filters" : [...],
+  "PreFilters" : 
+  {
+    "STACK_LIMIT" : 2,
+    "EXCLUDE_PARTY_MEMBERS": ["S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12", "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679"]
+  }
 },
 
 ```
