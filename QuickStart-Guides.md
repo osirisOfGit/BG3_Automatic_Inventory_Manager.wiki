@@ -1,6 +1,8 @@
 # Introduction
 
-The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex
+The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex.
+
+Use the Pages sidebar on the right to easily navigate to different sections/guides.
 
 Prerequisites:
 
@@ -20,12 +22,12 @@ An "Entity" in Baldurs Gate 3 is any character or item in the game that can be i
 
 All Entities are primarly identified by two values: The RootTemplate GUIDSTRING and the Entity GUIDSTRING
 
-The RootTemplate is the common definition for a given type of entity - for example, if you have 5 small healing potions in your inventory, they all have the same exact RootTemplate - there's no differences between them. There's only one RootTemplate assigned to any given entity (RootTemplates can have RootTemplates, but this is irrelevant in the context of AIM).
+The RootTemplate is the common definition for a given type of entity - for example, if you have 5 small healing potions in your inventory, they all have the same exact RootTemplate - there's no differences between them. There's only one RootTemplate assigned to any given entity (a RootTemplate can have a RootTemplate, but this is irrelevant in the context of AIM).
 
 A RootTemplate value looks like: `CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab`
 
-This means that the game needs another way to tell the difference between different small healing potions that are loaded into the game, as each entity can have different tags, states, locations, etc - this is done via Entity GUIDs.
-An entity GUID looks like `CONS_Potion_Healing_A_e24631b2-35b9-2e40-dc19-6582e9c398c4`
+This means that the game needs another way to tell the difference between different small healing potions that are loaded into the game, as each entity can have different tags, states, locations, etc - this is done via Entity GUIDSTRINGs.
+An entity GUIDSTRING looks like `CONS_Potion_Healing_A_e24631b2-35b9-2e40-dc19-6582e9c398c4`
 
 But wait, they look exactly the same? This is because the GUIDSTRING is made up of two parts: The String (`CONS_Potion_Healing_A_`), and the [GUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) (`e24631b2-35b9-2e40-dc19-6582e9c398c4`).
 
@@ -42,7 +44,7 @@ Whenever you see the word `ROOT` or `ROOT TEMPLATE` in AIM, we're talking about 
 
 AIM processes Entities, as those are what get added to your inventory, but often evaluates how to sort them based on their RootTemplate.
 
-Ordinarily, the Entity GUIDSTRING is generated when the object is loaded into the game, but some entities in Baldurs Gate can have a predictable Entity GUIDSTRINGs - this happens when the entity is unique (there can only ever be one of them in the game at any point in time), so their GUID is defined ahead of time. These entities are few and far between, and rarely matter in the context of AIM, so don't worry about them.
+Ordinarily, the Entity GUIDSTRING is generated when the object is loaded into the game, but some entities in Baldurs Gate can have a predictable Entity GUIDSTRINGs - this happens when the entity is unique (there can only ever be one of them in the game at any point in time), so their GUID is defined in the game files. These entities are few and far between, and rarely matter in the context of AIM, so don't worry about them.
 
 ### Entity Property Recorder
 
@@ -73,8 +75,26 @@ This preset will do the following:
 ```
 
 4. Replace `Automatic_Inventory_Manager-All-Defaults` with `Automatic_Inventory_Manager-Camp-Gold-Books`
+
+```json
+	"PRESETS" : 
+	{
+		"ACTIVE_PRESETS" : 
+		{
+			"Automatic_Inventory_Manager-Camp-Gold-Books" : 
+			[
+				"ALL"
+			]
+		},
+```
+
 5. Save file and (re)load a save
 6. Done!
+
+Relevant wiki sections:
+
+- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
+- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets)
 
 <details>
 <summary> CLICK HERE TO SEE GIF VERSION OF INSTRUCTIONS </summary>
@@ -82,5 +102,67 @@ This preset will do the following:
 Right click -> Open in new tab for better resolution
 
 ![Gif showing how to swap to the CAMP_GOLD_BOOKS preset](./resources/Swapping%20to%20CAMP_GOLD_BOOKS%20preset.gif)
+
+</details>
+
+## Guide 2: I want to use the default preset, but only for Weapons and Equipment
+
+1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager`
+2. Open the `config.json` in your text editor
+3. Locate the `ACTIVE_PRESETS` and the `FILTER_PRESETS` section
+
+```json
+	"PRESETS" : 
+	{
+		"ACTIVE_PRESETS" : 
+		{
+			"Automatic_Inventory_Manager-All-Defaults" : 
+			[
+				"ALL"
+			]
+		},
+		"FILTERS_PRESETS" : 
+		{
+			"Automatic_Inventory_Manager-All-Defaults" : 
+			[
+				"RootPartial",
+				"Roots",
+				"Weapons",
+				"Tags",
+				"Equipment"
+			],
+```
+
+The `FILTERS_PRESETS` shows all the available presets that can be used (hindsight 20/20 on the naming), and which [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps) can be loaded from them. Using the value `ALL` tells AIM that you want every ItemFilterMap within that preset.
+
+4. In the `ACTIVE_PRESETS` section, replace `ALL` with `"Weapons","Equipment"`
+
+```json
+	"PRESETS" : 
+	{
+		"ACTIVE_PRESETS" : 
+		{
+			"Automatic_Inventory_Manager-All-Defaults" : 
+			[
+				"Weapons",
+				"Equipment"
+			]
+		},
+```
+
+5. Save file and (re)load a save
+6. Done!
+
+Relevant wiki sections:
+
+- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
+- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
+
+<details>
+<summary> CLICK HERE TO SEE GIF VERSION OF INSTRUCTIONS </summary>
+
+Right click -> Open in new tab for better resolution
+
+![Gif showing how to swap to the CAMP_GOLD_BOOKS preset](./resources/Only%20enabling%20default%20WEAPONS%20and%20EQUIPMENT%20ItemFilterMaps.gif)
 
 </details>
