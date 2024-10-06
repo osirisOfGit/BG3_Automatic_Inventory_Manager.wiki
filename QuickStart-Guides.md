@@ -4,6 +4,12 @@ The following changes document guides to help use and configure Automatic Invent
 
 Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
 
+Each guide includes GIF version of the instructions for the visual learners - however, be aware that you will still have to read a lot to actually understand what's going on.
+
+Have constructive feedback on this guide, or on the mod in general? Feature Requests? General comments? Post em to the [Nexus page](https://www.nexusmods.com/baldursgate3/mods/6163) - it may take me a few days to see/respond, but I do check it pretty regularly.
+
+Want to contribute to this mod? I'm 100% open to it - just talk to me before you implement something major so we can discuss the best way to go about it, given the inherent complexity of this mod.
+
 Prerequisites:
 
 - Have launched the game at least once with AIM installed
