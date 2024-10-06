@@ -128,7 +128,7 @@ So if your party is set up as follows:
 
 | Party Member | Sleight Of Hand Skill | Number of Lockpicks in Inventory |
 |--------------|-----------------------|----------------------------------|
-| Lae'Zal | 10 | 0 |
+| Lae'Zel | 10 | 0 |
 | Tav | 14 | 0 |
 | Astarian | 22 | 10 |
 | Shadowheart | 22 | 0 |
@@ -140,9 +140,11 @@ If Shadowheart and Astarian both had 10 lockpicks in their inventory, one of the
 
 #### Customizing how STACK_AMOUNT is calculated
 
-By default, `STACK_AMOUNT` filters calculate the stack amount by the item's RootTemplate, which means if you pick up a Small Healing Potion, AIM will only count the number of Small Healing potions in each character's inventory. If you want to change this behavior to say "Count all items with the HEALING_POTION tag and all Goodberries", then you could do the following (using a Tags.json HEALING_POTION filter as an example):
+By default, `STACK_AMOUNT` filters calculate the stack amount by the item's RootTemplate, which means if you pick up a Small Healing Potion, AIM will only count the number of Small Healing potions in each character's inventory. If you want to change this behavior to say "Count all items with the HEALING_POTION tag and all Goodberries", then you could do the following:
 
 ```json
+Tags.json 
+
 "HEALING_POTION" : 
 {
 	"Filters" : 
