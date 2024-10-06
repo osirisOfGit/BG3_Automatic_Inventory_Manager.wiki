@@ -169,7 +169,7 @@ Tags.json
 },
 ```
 
-This calculation will respect the ItemBlackList, but not the ContainerRoots section in the [ItemBlackList](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items-and-templates) - meaning, if you blacklist all items with the `FallenStar_Wifi_` RootTemplate, they won't be included in the caLculation,
+This calculation will respect the ItemBlackList, but not the ContainerRoots section in the [ItemBlackList](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items) - meaning, if you blacklist all items with the `FallenStar_Wifi_` RootTemplate, they won't be included in the caLculation,
 but if you only blacklist the container `"CONT_ISF_Container"` and not `FallenStar_Wifi_`, and the wifi potions are inside the ISF container, they will still be counted.
 
 `EQUIPMENT_TYPES` and `ARMOR_TYPES` also supports the value `SELF`, to say "Use the equipment type of the item being processed to calculate the stack amount" - An example of this is in `presets\Automatic_Inventory_Manager-All-Defaults\Weapons.json`
