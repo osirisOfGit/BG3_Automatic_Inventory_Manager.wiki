@@ -2,7 +2,7 @@
 
 The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex.
 
-Use the Pages sidebar on the right to easily navigate to different sections/guides.
+Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
 
 Prerequisites:
 
@@ -52,6 +52,8 @@ This a utility built into AIM that can be turned on via the config - see the [Wi
 
 ## Guide 1: I only want AIM to handle Camp Supplies, Books, and Gold
 
+<details>
+<summary> CLICK HERE TO VIEW THE GUIDE </summary>
 This preset will do the following:
 
 - Send all items tagged with `CAMPSUPPLIES` to the camp chest
@@ -105,7 +107,12 @@ Right click -> Open in new tab for better resolution
 
 </details>
 
+</details>
+
 ## Guide 2: I want to use the default preset, but only for Weapons and Equipment
+
+<details>
+<summary> CLICK HERE TO VIEW THE GUIDE </summary>
 
 1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager`
 2. Open the `config.json` in your text editor
@@ -165,4 +172,5 @@ Right click -> Open in new tab for better resolution
 
 ![Gif showing how to swap to the CAMP_GOLD_BOOKS preset](./resources/Only%20enabling%20default%20WEAPONS%20and%20EQUIPMENT%20ItemFilterMaps.gif)
 
+</details>
 </details>
