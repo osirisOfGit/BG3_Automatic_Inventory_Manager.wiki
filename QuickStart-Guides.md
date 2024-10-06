@@ -1,2 +1,84 @@
-# WIP
-The following changes document guides to help use and configure AIM, in order of least complex to most complex 
+# Introduction
+
+The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex
+
+Prerequisites:
+
+- Have launched the game at least once with AIM installed
+  - This will initialize the configurations in  `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager` and load up the default `ALL_DEFAULTS` preset
+- Know how to use your computer
+  - This mod is fairly technical in nature - this will always be the case to some degree as the behavior is complicated and relies on users understanding and specifying internal game values. AIM seeks to simplify this process as much as possible by using the Human-readable variants of these values and exposing utilities such as the [Entity Property Recorder](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder), but be prepared for things like reading/modifying JSON files and navigating your file directories.
+- Install a good editor - I recommend [Notepad++](https://notepad-plus-plus.org/) at a bare minimum ([support them if you like it!](https://notepad-plus-plus.org/donate/)) or [VSCode](https://code.visualstudio.com/)
+
+## Understanding terms used by this guide
+
+### Entities
+
+An "Entity" in Baldurs Gate 3 is any character or item in the game that can be interacted with. Basically, if you can do something to it or put it into your inventory, it's an Entity.
+
+### RootTemplate and Entity GUIDSTRINGS
+
+All Entities are primarly identified by two values: The RootTemplate GUIDSTRING and the Entity GUIDSTRING
+
+The RootTemplate is the common definition for a given type of entity - for example, if you have 5 small healing potions in your inventory, they all have the same exact RootTemplate - there's no differences between them. There's only one RootTemplate assigned to any given entity (RootTemplates can have RootTemplates, but this is irrelevant in the context of AIM).
+
+A RootTemplate value looks like: `CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab`
+
+This means that the game needs another way to tell the difference between different small healing potions that are loaded into the game, as each entity can have different tags, states, locations, etc - this is done via Entity GUIDs.
+An entity GUID looks like `CONS_Potion_Healing_A_e24631b2-35b9-2e40-dc19-6582e9c398c4`
+
+But wait, they look exactly the same? This is because the GUIDSTRING is made up of two parts: The String (`CONS_Potion_Healing_A_`), and the [GUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) (`e24631b2-35b9-2e40-dc19-6582e9c398c4`).
+
+The RootTemplate for a given entity will always have the same GUIDSTRING - this will never change.
+
+Each Entity for a given RootTemplate will have the same String, but will never have the same GUID as any other Entity with the same RootTemplate - for example, if you have two small healing potions in your inventory, they would look like:
+
+| RootTemplate GUIDSTRING                          | Entity GUIDSTRING                                |
+|--------------------------------------------------|--------------------------------------------------|
+| `CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab` | `CONS_Potion_Healing_A_e24631b2-35b9-2e40-dc19-6582e9c398c4` |
+| `CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab` | `CONS_Potion_Healing_A_f3b1c4d2-45a1-3e50-ec29-7593e9d398d5` |
+
+Whenever you see the word `ROOT` or `ROOT TEMPLATE` in AIM, we're talking about the RootTemplate GUIDSTRING. If you see `ITEM`, we're talking about the Entity GUIDSTRING.
+
+AIM processes Entities, as those are what get added to your inventory, but often evaluates how to sort them based on their RootTemplate.
+
+Ordinarily, the Entity GUIDSTRING is generated when the object is loaded into the game, but some entities in Baldurs Gate can have a predictable Entity GUIDSTRINGs - this happens when the entity is unique (there can only ever be one of them in the game at any point in time), so their GUID is defined ahead of time. These entities are few and far between, and rarely matter in the context of AIM, so don't worry about them.
+
+### Entity Property Recorder
+
+This a utility built into AIM that can be turned on via the config - see the [Wiki Entry](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder) for information on how to turn it on and use this. Most of the guides rely heavily on this (and will show how to reference it), as trying to find Entity information like the RootTemplate, Tags, EquipmentType, etc would be a massive slog and require a lot of interaction with the SE console otherwise.
+
+## I only want AIM to handle Camp Supplies, Books, and Gold
+
+This preset will do the following:
+
+- Send all items tagged with `CAMPSUPPLIES` to the camp chest
+- Send all items with the word `BOOK` in their Template identifier to the camp chest
+- Consolidate all gold picked up by any party member to the party member with the most gold
+
+1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager`
+2. Open the `config.json` in your text editor
+3. Locate the `ACTIVE_PRESETS` section
+
+```json
+	"PRESETS" : 
+	{
+		"ACTIVE_PRESETS" : 
+		{
+			"Automatic_Inventory_Manager-All-Defaults" : 
+			[
+				"ALL"
+			]
+		},
+```
+
+4. Replace `Automatic_Inventory_Manager-All-Defaults` with `Automatic_Inventory_Manager-Camp-Gold-Books`
+5. Save file and (re)load a save
+6. Done!
+
+<details>
+<summary> CLICK HERE TO SEE GIF VERSION OF INSTRUCTIONS </summary>
+
+![Gif showing how to swap to the CAMP_GOLD_BOOKS preset](./resources/Swapping%20to%20CAMP_GOLD_BOOKS%20preset.gif)
+
+</details>
