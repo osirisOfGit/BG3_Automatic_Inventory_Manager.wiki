@@ -138,7 +138,7 @@ Then Astarian and Shadowheart will pass the SKILL_TYPE filter, but only Astarian
 If Shadowheart and Astarian both had 10 lockpicks in their inventory, one of them would be randomly chosen.
 </details>
 
-#### Customizing how STACK_AMOUNT is calculated
+##### Customizing how STACK_AMOUNT is calculated
 
 By default, `STACK_AMOUNT` filters calculate the stack amount by the item's RootTemplate, which means if you pick up a Small Healing Potion, AIM will only count the number of Small Healing potions in each character's inventory. If you want to change this behavior to say "Count all items with the HEALING_POTION tag and all Goodberries", then you could do the following:
 
@@ -147,25 +147,25 @@ Tags.json
 
 "HEALING_POTION" : 
 {
-	"Filters" : 
-	{
-      "1" : 
-      {
-			"CalculateStackUsing" : 
-			{
-				"TAGS" : 
-				[
-					"HEALING_POTION"
-				],
-				"ROOTS" : 
-				[
-					"UNI_CONS_Goodberry"
-				]
-			},
-			"CompareStrategy" : "LOWER",
-			"TargetStat" : "STACK_AMOUNT"
-		}
+    "Filters" : 
+    {
+        "1" : 
+        {
+            "CalculateStackUsing" : 
+	    {
+	        "TAGS" : 
+		[
+		    "HEALING_POTION"
+		],
+		"ROOTS" : 
+		[
+		    "UNI_CONS_Goodberry"
+		]
+	    },
+	    "CompareStrategy" : "LOWER",
+	    "TargetStat" : "STACK_AMOUNT"
 	}
+    }
 },
 ```
 
