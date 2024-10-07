@@ -2,8 +2,6 @@
 
 The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex.
 
-These guides are intentionally high-level
-
 Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
 
 Each guide includes a GIF version of the instructions for the visual learners - however, be aware that you will still have to read a lot to actually understand what's going on.
