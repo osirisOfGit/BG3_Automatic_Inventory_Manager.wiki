@@ -482,7 +482,246 @@ This results in:
 So our Tav, who picked up the two potions, was determined to be the best candidate for both potions as they're the only one with less than 2 of that exact potion type.
 
 </details>
-AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk through it. Also add a section for TRACE logging
+
+<details>
+<summary> PART 4: Okay, but what if nobody had any healing potions? (Trace logging, this one is a doozy) </summary>
+Lets look! If we remove all the healing potions from everyone's inventories and drop them on the ground, then just pick two up, we can see the log has changed somewhat:
+
+```plaintext
+81886202 Automatic_Inventory_Manager  [DEBUG] : Processing Per-Item PreFilter STACK_LIMIT
+81886217 Automatic_Inventory_Manager  [DEBUG] : Calculating total count in inventory of Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b
+81886229 Automatic_Inventory_Manager  [DEBUG] : Found 2 already in Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b's inventory
+81886241 Automatic_Inventory_Manager  [DEBUG] : Brought down Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b's, the inventoryHolder of the item, total item count of 2 by 2
+81886255 Automatic_Inventory_Manager  [DEBUG] : Total item count for Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b is 0
+81886265 Automatic_Inventory_Manager  [DEBUG] : Calculating total count in inventory of S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679
+81886281 Automatic_Inventory_Manager  [DEBUG] : Total item count for S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679 is 0
+81886295 Automatic_Inventory_Manager  [DEBUG] : Calculating total count in inventory of S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604
+81886305 Automatic_Inventory_Manager  [DEBUG] : Total item count for S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604 is 0
+81886319 Automatic_Inventory_Manager  [DEBUG] : Calculating total count in inventory of S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12
+81886335 Automatic_Inventory_Manager  [DEBUG] : Total item count for S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12 is 0
+81886348 Automatic_Inventory_Manager  [DEBUG] : After processing per-item PreFilter STACK_LIMIT, eligible party members are [
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b",
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604",
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12"
+]
+```
+
+Okay, so now everyone in the party is eligible, because nobody has any potions in their inventory (Tav picked up 2, but had 0 in their inventory already, so they got math'd and reduced to 0).
+
+If we investigate some more, we see.. well, less useful information.
+
+```plaintext
+81886360 Automatic_Inventory_Manager  [DEBUG] : Processing Per-Item PreFilter ENCUMBRANCE
+81886375 Automatic_Inventory_Manager  [DEBUG] : After processing per-item PreFilter ENCUMBRANCE, eligible party members are [
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b",
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604",
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12"
+]
+81886391 Automatic_Inventory_Manager  [DEBUG] : Chose winner S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604, new winners table is:
+{
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 0,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 1,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+```
+
+No information as to why Gale was chosen as the winner this round. We can get this information by increasing `"LOG_LEVEL"` to `"LOG_LEVEL" : 5,`, which represents `TRACE` logs. These logs are extremely detailed, so they should only be enabled when you're deep-diving a scenario like this.
+
+After turning on TRACE logs, we can now see some useful information:
+
+```plaintext
+82351109 Automatic_Inventory_Manager  [TRACE] : FilterProcessor finished iteration in 0ms - param map is 
+{
+	"customItemFilterFields" : [],
+	"filter" : 
+	{
+		"CompareStrategy" : "LOWER",
+		"TargetStat" : "HEALTH_PERCENTAGE"
+	},
+	"inventoryHolder" : "Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b",
+	"item" : "CONS_Potion_Healing_A_181740f5-2f24-b3a1-1558-ac50714f6430",
+	"prefilters" : 
+	{
+		"ENCUMBRANCE" : "",
+		"STACK_LIMIT" : 2
+	},
+	"root" : "CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab",
+	"targetsWithAmountWon" : 
+	{
+		"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 0,
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 0,
+		"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+		"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+	},
+	"winners" : 
+	[
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604"
+	],
+	"winningVal" : 64.285713195800781
+}
+82351120 Automatic_Inventory_Manager  [DEBUG] : Chose winner S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604, new winners table is:
+{
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 0,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 1,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+82351133 Automatic_Inventory_Manager  [TRACE] : Winning command: {
+	"CompareStrategy" : "LOWER",
+	"TargetStat" : "HEALTH_PERCENTAGE"
+}
+```
+
+This log tells us the following:
+
+1. The `HEALTH_PERCENTAGE` filter had just been run
+
+```plaintext
+82351109 Automatic_Inventory_Manager  [TRACE] : FilterProcessor finished iteration in 0ms - param map is 
+{
+	...
+	"filter" : 
+	{
+		"CompareStrategy" : "LOWER",
+		"TargetStat" : "HEALTH_PERCENTAGE"
+	},
+	...
+```
+
+2. Gale was the only winner once that filter was finished, because they had a health percentage of `64.29%`
+
+```plaintext
+	"winners" : 
+	[
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604"
+	],
+	"winningVal" : 64.285713195800781
+```
+
+3. Because of this, they were chosen as the winner of the item
+
+```plaintext
+82351120 Automatic_Inventory_Manager  [DEBUG] : Chose winner S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604, new winners table is:
+{
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 0,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 1,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+82351133 Automatic_Inventory_Manager  [TRACE] : Winning command: {
+	"CompareStrategy" : "LOWER",
+	"TargetStat" : "HEALTH_PERCENTAGE"
+}
+```
+
+If everyone in the party had the same Health %, then we'd notice a couple of things:
+
+- This log took a _lot_ longer to generate, and the UI wasn't responding to us, because a lot more processing (and therefore TRACE logging) had to happen, which is expensive. This operation would be much, much faster if the log level was set to `3` (`INFO`)
+
+```plaintext
+----------------------------------------------------------
+			FINISHED in 1773ms
+----------------------------------------------------------
+```
+
+- There are multiple winners for the `HEALTH_PERCENTAGE` filter now, since everyone is full health
+
+```plaintext
+82965312 Automatic_Inventory_Manager  [TRACE] : FilterProcessor finished iteration in 0ms - param map is 
+{
+...
+	"filter" : 
+	{
+		"CompareStrategy" : "LOWER",
+		"TargetStat" : "HEALTH_PERCENTAGE"
+	},
+...
+	"winners" : 
+	[
+		"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b",
+		"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604",
+		"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12"
+	],
+	"winningVal" : 100.0
+}
+```
+
+but also for both `STACK_AMOUNT` filters, since nobody has any small healing potions. This means that AIM chooses a winner randomly, since we couldn't isolate a single winner after processing all the filters:
+
+```plaintext
+82965980 Automatic_Inventory_Manager  [TRACE] : FilterProcessor finished iteration in 95ms - param map is 
+{
+...
+	"filter" : 
+	{
+		"CompareStrategy" : "HIGHER",
+		"TargetStat" : "STACK_AMOUNT"
+	},
+...
+	"winners" : 
+	[
+		"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b",
+		"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604",
+		"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12"
+	],
+	"winningVal" : 0
+}
+82965987 Automatic_Inventory_Manager  [DEBUG] : Chose winner Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b, new winners table is:
+{
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 1,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 0,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+82966015 Automatic_Inventory_Manager  [TRACE] : Winning command: {
+	"CompareStrategy" : "HIGHER",
+	"TargetStat" : "STACK_AMOUNT"
+}
+```
+
+(Author TODO: Make it more clear that the winner was random)
+
+However, now that we've given a potion to Tav, they'll be excluded from being able to win the next potion thanks to the second `STACK_AMOUNT` filter:
+```plaintext
+82966775 Automatic_Inventory_Manager  [TRACE] : FilterProcessor finished iteration in 530ms - param map is 
+{
+...
+	"filter" : 
+	{
+		"CalculateStackUsing" : 
+		{
+			"TAGS" : 
+			[
+				"HEALING_POTION"
+			]
+		},
+		"CompareStrategy" : "LOWER",
+		"TargetStat" : "STACK_AMOUNT"
+	},
+...
+	"targetsWithAmountWon" : 
+	{
+		"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 1,
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 0,
+		"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+		"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+	},
+	"winners" : 
+	[
+		"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+		"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604",
+		"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12"
+	],
+	"winningVal" : 0
+}
+```
+
+</details>
 
 </details>
 <br/>
