@@ -211,8 +211,10 @@ AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk t
 
 </details>
 
-## Guide 4 (Future Guide): I want Javelins to go to my Wizard if nobody else has a Javelin equipped or in their inventory, reusing AIM's defaults
+## Guide 4 (Future Guide): I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
 
-## Guide 5 (Future Guide): I want all Healing Potions to go to Karlach, only using AIM's defaults if she isn't in my party
+## Guide 5 (Future Guide): I want Javelins to go to my Wizard if nobody else has a Javelin equipped or in their inventory, reusing AIM's defaults
 
-## Guide 6 (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
+## Guide 6 (Future Guide): I want all Healing Potions to go to Karlach, only using AIM's defaults if she isn't in my party
+
+## Guide 7 (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
