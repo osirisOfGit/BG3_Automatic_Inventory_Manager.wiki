@@ -107,11 +107,6 @@ This preset will do the following:
 5. Save file and (re)load a save
 6. Done!
 
-Relevant wiki sections:
-
-- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
-- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets)
-
 <details>
 <summary> CLICK HERE TO SEE GIF VERSION OF INSTRUCTIONS </summary>
 
@@ -122,6 +117,12 @@ Right click -> Open in new tab for better resolution
 </details>
 
 </details>
+
+<br/>
+Relevant wiki sections:
+
+- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
+- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets)
 
 <br/>
 
@@ -176,12 +177,6 @@ The `FILTERS_PRESETS` shows all the available presets that can be used (hindsigh
 5. Save file and (re)load a save
 6. Done!
 
-Relevant wiki sections:
-
-- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
-- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
-- [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps)
-
 <details>
 <summary> CLICK HERE TO SEE GIF VERSION OF INSTRUCTIONS </summary>
 
@@ -191,6 +186,13 @@ Right click -> Open in new tab for better resolution
 
 </details>
 </details>
+
+<br/>
+Relevant wiki sections:
+
+- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
+- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
+- [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps)
 
 <br/>
 
@@ -734,6 +736,14 @@ However, now that we've given a potion to Tav, they'll be excluded from being ab
 </details>
 
 </details>
+
+<br/>
+Relevant Wiki Sections:
+
+- [Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
+- [Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#filters)
+- [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters)
+
 <br/>
 
 # 4 (Future Guide): I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
