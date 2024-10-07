@@ -62,7 +62,7 @@ This a utility built into AIM that can be turned on via the config - see the [Wi
 </details>
 <br/>
 
-# Guide 1: I only want AIM to handle Camp Supplies, Books, and Gold
+# 1: I only want AIM to handle Camp Supplies, Books, and Gold
 
 <details>
 <summary> CLICK HERE TO VIEW THE GUIDE </summary>
@@ -123,7 +123,7 @@ Right click -> Open in new tab for better resolution
 
 <br/>
 
-# Guide 2: I want to use the default preset, but only for Weapons and Equipment
+# 2: I want to use the default preset, but only for Weapons and Equipment
 
 <details>
 <summary> CLICK HERE TO VIEW THE GUIDE </summary>
@@ -192,7 +192,7 @@ Right click -> Open in new tab for better resolution
 
 <br/>
 
-# Guide 3: I want to understand why an item got sorted the way it was
+# 3: I want to understand why an item got sorted the way it was
 
 This guide is incomplete due to severe stability issues with Hotfix #27 (and I'm hardlocked to it - workarounds haven't worked around it for me) - doing what I can until Larian gets on the "Hotfixes should be either be thoroughly tested or we should add Steam Betas to allow people to roll back" train (or Steam gets on GOG's level of game control - old-man-shakes-fist-at-cloud.jaypeg)
 
@@ -217,10 +217,10 @@ AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk t
 </details>
 <br/>
 
-# Guide 4 (Future Guide): I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
+# 4 (Future Guide): I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
 
-# Guide 5 (Future Guide): I want Javelins to go to my Wizard if nobody else has a Javelin equipped or in their inventory, reusing AIM's defaults
+# 5 (Future Guide): I want Javelins to go to my Wizard if nobody else has a Javelin equipped or in their inventory, reusing AIM's defaults
 
-# Guide 6 (Future Guide): I want all Healing Potions to go to Karlach, only using AIM's defaults if she isn't in my party
+# 6 (Future Guide): I want all Healing Potions to go to Karlach, only using AIM's defaults if she isn't in my party
 
-# Guide 7 (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
+# 7 (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
