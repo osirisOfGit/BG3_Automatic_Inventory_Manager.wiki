@@ -2,9 +2,11 @@
 
 The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex.
 
+These guides are intentionally high-level
+
 Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
 
-Each guide includes GIF version of the instructions for the visual learners - however, be aware that you will still have to read a lot to actually understand what's going on.
+Each guide includes a GIF version of the instructions for the visual learners - however, be aware that you will still have to read a lot to actually understand what's going on.
 
 Have constructive feedback on this guide, or on the mod in general? Feature Requests? General comments? Post em to the [Nexus page](https://www.nexusmods.com/baldursgate3/mods/6163) - it may take me a few days to see/respond, but I do check it pretty regularly.
 
@@ -179,4 +181,28 @@ Right click -> Open in new tab for better resolution
 ![Gif showing how to swap to the CAMP_GOLD_BOOKS preset](./resources/Only%20enabling%20default%20WEAPONS%20and%20EQUIPMENT%20ItemFilterMaps.gif)
 
 </details>
+</details>
+
+## Guide 3: I want to understand why an item got sorted the way it was
+
+This guide is incomplete due to severe stability issues with Hotfix #27 (and I'm hardlocked to it - workarounds haven't worked around it for me) - doing what I can until Larian gets on the "Hotfixes should be either be thoroughly tested or we should add Steam Betas to allow people to roll back" train (or Steam gets on GOG's level of game control - old-man-shakes-fist-at-cloud.jaypeg)
+
+<details>
+<summary> CLICK HERE TO VIEW THE GUIDE </summary>
+
+1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager`
+2. Open the `config.json` in your text editor
+3. Change `LOG_LEVEL` to `4`, save the file, and (re)load your game save.
+
+```json
+"LOG_LEVEL" : 4,
+```
+
+This increases the Logging threshold to DEBUG from INFO - you'll see more info in the log.txt now (NOT the ScriptExtender console - only ERROR, WARNING, and INFO logs get output there to avoid making it unreadable)
+
+4. In-game, right-click the item in question and drop it, then pick it up using any character. This will clear AIM's PROCESSED tag, allowing it to be re-processed when you pick it up again. You can also pick it up using the same character as you originally did, for consistency, but AIM will still process the same way since it evaluates the whole party at once.
+5. Open the `log.txt` in your text editor.
+
+AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk through it.
+
 </details>
