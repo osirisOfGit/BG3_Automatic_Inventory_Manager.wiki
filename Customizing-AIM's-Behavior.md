@@ -94,7 +94,7 @@ Can be `LOWER` or `HIGHER`
 | PROFICIENCY                | As dictated by the item, i.e. SleightOfHand for lockpicks                        | None                         |
 | WEAPON_SCORE               | Using Osi.WeaponScore, does some math, I have no idea.                           | None                         |
 | WEAPON_ABILITY             | As dictated by the item, i.e. Strength or Dexterity                              | None                         |
-| HAS_TYPE_EQUIPPED          | Checks if the party member has a type of weapon/armor/general equipment equipped | None                         |
+| HAS_TYPE_EQUIPPED          | Checks if the party member has the same type of weapon/armor/general equipment equipped as the equipment that was picked up| None                         |
 | SKILL_TYPE                 | Character skills, such as `SleightOfHand`, `Althetics`, etc.| Required: `TargetSubStat` [(SkillId)](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L804)      |
 | ABILITY_STAT               | Character stats, such as `Strength`, `Dexterity`, etc.| Required: `TargetSubStat` [(AbilityId)](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L684)    |
 | ARMOR_CLASS                | Armor class of the party member                                             | None                         |
