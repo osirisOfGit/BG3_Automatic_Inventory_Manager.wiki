@@ -49,7 +49,7 @@ Each Entity for a given RootTemplate will have the same String, but will never h
 | `CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab` | `CONS_Potion_Healing_A_e24631b2-35b9-2e40-dc19-6582e9c398c4` |
 | `CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab` | `CONS_Potion_Healing_A_f3b1c4d2-45a1-3e50-ec29-7593e9d398d5` |
 
-Whenever you see the word `ROOT` or `ROOT TEMPLATE` in AIM, we're talking about the RootTemplate GUIDSTRING. If you see `ITEM`, we're talking about the Entity GUIDSTRING.
+Whenever you see the word `ROOT` or `TEMPLATE` in AIM, we're talking about the RootTemplate GUIDSTRING. If you see `ITEM`, we're talking about the Entity GUIDSTRING.
 
 AIM processes Entities, as those are what get added to your inventory, but often evaluates how to sort them based on their RootTemplate.
 
@@ -69,7 +69,7 @@ This a utility built into AIM that can be turned on via the config - see the [Wi
 This preset will do the following:
 
 - Send all items tagged with `CAMPSUPPLIES` to the camp chest
-- Send all items with the word `BOOK` in their Template identifier to the camp chest
+- Send all items with the word `BOOK` in their Template to the camp chest
 - Consolidate all gold picked up by any party member to the party member with the most gold
 
 1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager`
