@@ -198,7 +198,7 @@ This guide is incomplete due to severe stability issues with Hotfix #27 (and I'm
 "LOG_LEVEL" : 4,
 ```
 
-This increases the Logging threshold to DEBUG from INFO - you'll see more info in the log.txt now (NOT the ScriptExtender console - only ERROR, WARNING, and INFO logs get output there to avoid making it unreadable)
+This increases the Logging threshold to DEBUG from INFO - you'll see more information in the log.txt now (NOT the ScriptExtender console - only ERROR, WARNING, and INFO logs get output there to avoid making it unreadable)
 
 4. In-game, right-click the item in question and drop it, then pick it up using any character. This will clear AIM's PROCESSED tag, allowing it to be re-processed when you pick it up again. You can also pick it up using the same character as you originally did, for consistency, but AIM will still process the same way since it evaluates the whole party at once.
 5. Open the `log.txt` in your text editor.
