@@ -748,8 +748,48 @@ Relevant Wiki Sections:
 
 # 4 (Future Guide): I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
 
+<br/>
+Relevant wiki sections:
+
+- [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
+- [ItemBlackList](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items)
+
+<br/>
+
 # 5 (Future Guide): I want Javelins to go to my Wizard if nobody else has a Javelin equipped or in their inventory, reusing AIM's defaults
+
+<br/>
+Relevant Wiki Sections:
+
+- [Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
+- [Adding Custom Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets)
+- [Customizing Preset Loading](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
+- [Compare Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#comparestrategy)
+
+<br/>
 
 # 6 (Future Guide): I want all Healing Potions to go to Karlach, only using AIM's defaults if she isn't in my party
 
+<br/>
+Relevant Wiki Sections:
+
+- [Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
+- [Adding Custom Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets)
+- [Customizing Preset Loading](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
+- [Target Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#targetfilters)
+- [Compare Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#comparestrategy)
+
+<br/>
+
 # 7 (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
+
+<br/>
+Relevant Wiki Sections:
+
+- [Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
+- [Adding Custom Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets)
+- [Compare Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#comparestrategy)
+- [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters)
+- [Customizing Stack Amount Calculations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#customizing-how-stack_amount-is-calculated)
+
+<br/>
