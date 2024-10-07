@@ -221,10 +221,10 @@ Lower quality for size reasons - give it a min to load - right click -> open in 
 
 </details>
 
-Right off the bat, we'll see a lot of information in this file.
-
 <details>
 <summary> PART 1: Introduction to the Logs </summary>
+
+Right off the bat, we'll see a lot of information in this file.
 Starting at the top:
 
 ```plaintext
