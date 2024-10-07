@@ -22,6 +22,9 @@ Prerequisites:
 
 ## Understanding terms used by this guide
 
+<details>
+<summary> CLICK HERE TO EXPAND THIS SECTION </summary>
+
 ### Entities
 
 An "Entity" in Baldurs Gate 3 is any character or item in the game that can be interacted with. Basically, if you can do something to it or put it into your inventory, it's an Entity.
@@ -57,6 +60,8 @@ Ordinarily, the Entity GUIDSTRING is generated when the object is loaded into th
 ### Entity Property Recorder
 
 This a utility built into AIM that can be turned on via the config - see the [Wiki Entry](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder) for information on how to turn it on and use this. Most of the guides rely heavily on this (and will show how to reference it), as trying to find Entity information like the RootTemplate, Tags, EquipmentType, etc would be a massive slog and require a lot of interaction with the SE console otherwise.
+
+</details>
 
 ## Guide 1: I only want AIM to handle Camp Supplies, Books, and Gold
 
