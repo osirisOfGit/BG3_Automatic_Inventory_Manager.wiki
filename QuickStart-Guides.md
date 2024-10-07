@@ -207,7 +207,7 @@ This increases the Logging threshold to DEBUG from INFO - you'll see more inform
 4. In-game, right-click the item in question and drop it, then pick it up using any character. This will clear AIM's PROCESSED tag, allowing it to be re-processed when you pick it up again. You can also pick it up using the same character as you originally did, for consistency, but AIM will still process the same way since it evaluates the whole party at once.
 5. Open the `log.txt` in your text editor.
 
-AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk through it.
+AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk through it. Also add a section for TRACE logging
 
 </details>
 
