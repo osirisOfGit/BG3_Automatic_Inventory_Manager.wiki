@@ -172,6 +172,7 @@ Relevant wiki sections:
 
 - [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
 - [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
+- [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps)
 
 <details>
 <summary> CLICK HERE TO SEE GIF VERSION OF INSTRUCTIONS </summary>
