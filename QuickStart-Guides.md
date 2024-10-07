@@ -1,6 +1,8 @@
 # Introduction
 
-The following changes document guides to help use and configure Automatic Inventory Manager (AIM), in order of least complex to most complex.
+These guides aim to help users understand how to use and configure Automatic Inventory Manager (AIM) - they present example scenarios designed to focus on different aspects of AIM, ordered from least complicated to most complicated.
+
+Guides should ideally be read in order as they build off of each other - for example, Guides 1 and 2 show how to navigate to AIM's Script Extender folder and modify the configs, and Guide 3 shows how to navigate and use the logs.
 
 Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
 
@@ -390,8 +392,10 @@ All of this information is provided by BG3 to AIM - this is mainly used to ident
 You can match these filters back to the ones that are at the top of the log.txt, but that's beyond the scope of this guide - we'll talk more about ItemFilterMaps in later guides.
 
 For now, we need to know the following points:
+
 - Each item in the stack is executed independently, one at a time
 - Filters are processed in the order shown, so:
+
 ```json
 	[
 		{ -- FIRST
@@ -426,6 +430,7 @@ For now, we need to know the following points:
 AIM aims to have logs be as self-explanatory as possible, so you should be able to understand what's going on just by reading them - this section will just highlight important things to know.
 
 - Each PreFilter has a start and ending log. For `STACK_LIMIT`, this looks like:
+
 ```plaintext
 77061853 Automatic_Inventory_Manager  [DEBUG] : Processing Per-Item PreFilter STACK_LIMIT
 ... Processing logs ...
@@ -435,6 +440,7 @@ AIM aims to have logs be as self-explanatory as possible, so you should be able 
 ```
 
 For this scenario, this is the reason both healing potions got to sent to our Tav. We can see two identical logs for `STACK_LIMIT` in this item log:
+
 ```plaintext
 77061801 Automatic_Inventory_Manager  [DEBUG] : After processing per-item PreFilter STACK_LIMIT, eligible party members are [
 	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b"
