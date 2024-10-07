@@ -215,7 +215,7 @@ This increases the Logging threshold to DEBUG from INFO - you'll see more inform
 <details>
 <summary> CLICK HERE TO SEE GIF OF TURNING ON LOGS - There won't be a gif of the stuff below, since it's just reading </summary>
 
-Lower quality for size reasons - right click -> open in new tab for better resolution
+Lower quality for size reasons - give it a min to load - right click -> open in new tab for better resolution
 
 ![Gif of enabling the logs and opening the log.txt](./resources/Enabling%20Debug%20Logs.gif)
 
