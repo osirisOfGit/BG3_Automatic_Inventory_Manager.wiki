@@ -6,7 +6,7 @@ Guides should ideally be read in order as they build off of each other - for exa
 
 Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
 
-Each guide includes a GIF version of the instructions for the visual learners - however, be aware that you will still have to read a lot to actually understand what's going on.
+Each guide includes a GIF version of the instructions for the visual learners (shoutout to [Screen2Gif](https://www.screentogif.com/)!) - however, be aware that you will still have to read a lot to actually understand what's going on.
 
 Have constructive feedback on this guide, or on the mod in general? Feature Requests? General comments? Post em to the [Nexus page](https://www.nexusmods.com/baldursgate3/mods/6163) - it may take me a few days to see/respond, but I do check it pretty regularly.
 
@@ -194,7 +194,7 @@ Right click -> Open in new tab for better resolution
 
 <br/>
 
-# 3 (WIP): I want to understand why my healing potions got distributed the way they were
+# 3: I want to understand why my healing potions got distributed the way they were
 
 <details>
 <summary> CLICK HERE TO VIEW THE GUIDE </summary>
@@ -211,6 +211,15 @@ This increases the Logging threshold to DEBUG from INFO - you'll see more inform
 
 4. In-game, right-click the item in question and drop it, then pick it up using any character. This will clear AIM's PROCESSED tag, allowing it to be re-processed when you pick it up again. You can also pick it up using the same character as you originally did, for consistency, but AIM will still process the same way since it evaluates the whole party at once.
 5. Open the `log.txt` in your text editor.
+
+<details>
+<summary> CLICK HERE TO SEE GIF OF TURNING ON LOGS - There won't be a gif of the stuff below, since it's just reading </summary>
+
+Lower quality for size reasons - right click -> open in new tab for better resolution
+
+![Gif of enabling the logs and opening the log.txt](./resources/Enabling%20Debug%20Logs.gif)
+
+</details>
 
 Right off the bat, we'll see a lot of information in this file.
 
@@ -484,7 +493,7 @@ So our Tav, who picked up the two potions, was determined to be the best candida
 </details>
 
 <details>
-<summary> PART 4: Okay, but what if nobody had any healing potions? (Trace logging, this one is a doozy) </summary>
+<summary> PART 4: Okay, but what if nobody had any healing potions? (Trace logging, this one is a doozy. I'll improve debug logs next release so this won't be as necessary for the average user) </summary>
 Lets look! If we remove all the healing potions from everyone's inventories and drop them on the ground, then just pick two up, we can see the log has changed somewhat:
 
 ```plaintext
@@ -687,6 +696,7 @@ but also for both `STACK_AMOUNT` filters, since nobody has any small healing pot
 (Author TODO: Make it more clear that the winner was random)
 
 However, now that we've given a potion to Tav, they'll be excluded from being able to win the next potion thanks to the second `STACK_AMOUNT` filter:
+
 ```plaintext
 82966775 Automatic_Inventory_Manager  [TRACE] : FilterProcessor finished iteration in 530ms - param map is 
 {
