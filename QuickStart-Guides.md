@@ -192,9 +192,7 @@ Right click -> Open in new tab for better resolution
 
 <br/>
 
-# 3: I want to understand why an item got sorted the way it was
-
-This guide is incomplete due to severe stability issues with Hotfix #27 (and I'm hardlocked to it - workarounds haven't worked around it for me) - doing what I can until Larian gets on the "Hotfixes should be either be thoroughly tested or we should add Steam Betas to allow people to roll back" train (or Steam gets on GOG's level of game control - old-man-shakes-fist-at-cloud.jaypeg)
+# 3 (WIP): I want to understand why my healing potions got distributed the way they were
 
 <details>
 <summary> CLICK HERE TO VIEW THE GUIDE </summary>
@@ -212,6 +210,272 @@ This increases the Logging threshold to DEBUG from INFO - you'll see more inform
 4. In-game, right-click the item in question and drop it, then pick it up using any character. This will clear AIM's PROCESSED tag, allowing it to be re-processed when you pick it up again. You can also pick it up using the same character as you originally did, for consistency, but AIM will still process the same way since it evaluates the whole party at once.
 5. Open the `log.txt` in your text editor.
 
+Right off the bat, we'll see a lot of information in this file.
+
+<details>
+<summary> PART 1: Introduction to the Logs </summary>
+Starting at the top:
+
+```plaintext
+77022321 Automatic_Inventory_Manager  [INFO] : AIM has begun initialization!
+77022329 Automatic_Inventory_Manager  [INFO] : Mod Automatic_Inventory_Manager successfully registered 5 new itemFilterMaps under preset Automatic_Inventory_Manager-All-Defaults
+77022337 Automatic_Inventory_Manager  [INFO] : Mod Automatic_Inventory_Manager successfully registered 3 new itemFilterMaps under preset Automatic_Inventory_Manager-Camp-Gold-Books
+77022344 Automatic_Inventory_Manager  [INFO] : Loading filter preset Automatic_Inventory_Manager-All-Defaults
+77022350 Automatic_Inventory_Manager  [INFO] : Merging Automatic_Inventory_Manager-All-Defaults/Roots.json into active itemFilterMaps
+77022356 Automatic_Inventory_Manager  [INFO] : Merging Automatic_Inventory_Manager-All-Defaults/Tags.json into active itemFilterMaps
+77022363 Automatic_Inventory_Manager  [INFO] : Merging Automatic_Inventory_Manager-All-Defaults/RootPartial.json into active itemFilterMaps
+77022369 Automatic_Inventory_Manager  [INFO] : Merging Automatic_Inventory_Manager-All-Defaults/Equipment.json into active itemFilterMaps
+77022376 Automatic_Inventory_Manager  [INFO] : Merging Automatic_Inventory_Manager-All-Defaults/Weapons.json into active itemFilterMaps
+77022384 Automatic_Inventory_Manager  [DEBUG] : Finished loading in presets - finalized item maps are:
+```
+
+Logs are structured as follows:
+`[TIMESTAMP] [MOD_NAME] [[LOG_LEVEL]] : [Log Message]` (Author TODO: make timestamps human readable)
+
+You can see we've got a mix of info and debug logs right off the bat, but these aren't useful for our situation. If we ctrl-f and search for `Healing`, to find the logs for our Healing Potion, we'll come across:
+
+```plaintext
+77061586 Automatic_Inventory_Manager  [DEBUG] : 
+----------------------------------------------------------
+			STARTED
+----------------------------------------------------------
+77061598 Automatic_Inventory_Manager  [DEBUG] : 
+	|item| = CONS_Potion_Healing_A_7e452640-a465-e14f-5732-aeb925874ff8
+	|root| = CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab
+	|inventoryHolder| = Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|owner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|originalOwner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|directInventoryOwner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|itemStackSize| = 2
+	|templateStackSize| = 2
+	|computedItemFilter| = 
+{
+	"Filters" : 
+	[
+		{
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "HEALTH_PERCENTAGE"
+		},
+		{
+			"CalculateStackUsing" : 
+			{
+				"TAGS" : 
+				[
+					"HEALING_POTION"
+				]
+			},
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "STACK_AMOUNT"
+		},
+		{
+			"CompareStrategy" : "HIGHER",
+			"TargetStat" : "STACK_AMOUNT"
+		}
+	],
+	"PreFilters" : 
+	{
+		"STACK_LIMIT" : 2
+	}
+}
+```
+
+This marks the beginning of AIM processing any given item - from this point until the corresponding `FINISHED` block, only information about the item being processed will be present.
+
+```plaintext
+77062044 Automatic_Inventory_Manager  [DEBUG] : 
+----------------------------------------------------------
+			FINISHED in 453ms
+----------------------------------------------------------
+```
+
+</details>
+
+<details>
+<summary> PART 2: What AIM is using to do the processing </summary>
+
+Every `STARTED` block will be followed by a log similar to the following:
+
+```plaintext
+77061598 Automatic_Inventory_Manager  [DEBUG] : 
+	|item| = CONS_Potion_Healing_A_7e452640-a465-e14f-5732-aeb925874ff8
+	|root| = CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab
+	|inventoryHolder| = Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|owner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|originalOwner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|directInventoryOwner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|itemStackSize| = 2
+	|templateStackSize| = 2
+	|computedItemFilter| = 
+{
+	"Filters" : 
+	[
+		{
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "HEALTH_PERCENTAGE"
+		},
+		{
+			"CalculateStackUsing" : 
+			{
+				"TAGS" : 
+				[
+					"HEALING_POTION"
+				]
+			},
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "STACK_AMOUNT"
+		},
+		{
+			"CompareStrategy" : "HIGHER",
+			"TargetStat" : "STACK_AMOUNT"
+		}
+	],
+	"PreFilters" : 
+	{
+		"STACK_LIMIT" : 2
+	}
+}
+```
+
+This represents two main categories of information:
+
+1. Information about the item being processed, as given to AIM by the game
+
+```plaintext
+	|item| = CONS_Potion_Healing_A_7e452640-a465-e14f-5732-aeb925874ff8
+	|root| = CONS_Potion_Healing_A_d47006e9-8a51-453d-b200-9e0d42e9bbab
+	|inventoryHolder| = Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|owner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|originalOwner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|directInventoryOwner| = 6922eea6-c4e2-0600-d4bc-859f69b2273b
+	|itemStackSize| = 2
+	|templateStackSize| = 2
+```
+
+All of this information is provided by BG3 to AIM - this is mainly used to identify the correct item log that you're trying to investigate, and also sanity check that your item has the correct properties. Most of this isn't useful 95% of the time, but be aware that `itemStackSize` represents the amount of items in the stack that you're picking up - this may differ from what the in-game tooltip says it is, especially if you're using mods. There's no fix for this that i'm aware of - it's just a glitch in the game.
+
+2. Information about the filters being used to process the item, as determined by AIM
+
+```plaintext
+	|computedItemFilter| = 
+{
+	"Filters" : 
+	[
+		{
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "HEALTH_PERCENTAGE"
+		},
+		{
+			"CalculateStackUsing" : 
+			{
+				"TAGS" : 
+				[
+					"HEALING_POTION"
+				]
+			},
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "STACK_AMOUNT"
+		},
+		{
+			"CompareStrategy" : "HIGHER",
+			"TargetStat" : "STACK_AMOUNT"
+		}
+	],
+	"PreFilters" : 
+	{
+		"STACK_LIMIT" : 2
+	}
+}
+```
+
+You can match these filters back to the ones that are at the top of the log.txt, but that's beyond the scope of this guide - we'll talk more about ItemFilterMaps in later guides.
+
+For now, we need to know the following points:
+- Each item in the stack is executed independently, one at a time
+- Filters are processed in the order shown, so:
+```json
+	[
+		{ -- FIRST
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "HEALTH_PERCENTAGE"
+		},
+		{ -- SECOND
+			"CalculateStackUsing" : 
+			{
+				"TAGS" : 
+				[
+					"HEALING_POTION"
+				]
+			},
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "STACK_AMOUNT"
+		},
+		{ -- THIRD
+			"CompareStrategy" : "HIGHER",
+			"TargetStat" : "STACK_AMOUNT"
+		}
+	],
+```
+
+- Prefilters are run before Filters, and come in two varieties - Per-Stack and Per-Item. The [PreFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters) lists `STACK_LIMIT` as a per-item PreFilter, so this will be executed twice, since there are 2 items in the stack (`|itemStackSize| = 2`)
+- All items are automatically run with the `ENCUMBRANCE` per-item PreFilter, as specified by [PreFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters) (Author TODO: Add this earlier, so it shows up in the log)
+
+</details>
+
+<details>
+<summary> PART 3: But what does it _mean_? </summary>
+AIM aims to have logs be as self-explanatory as possible, so you should be able to understand what's going on just by reading them - this section will just highlight important things to know.
+
+- Each PreFilter has a start and ending log. For `STACK_LIMIT`, this looks like:
+```plaintext
+77061853 Automatic_Inventory_Manager  [DEBUG] : Processing Per-Item PreFilter STACK_LIMIT
+... Processing logs ...
+77062004 Automatic_Inventory_Manager  [DEBUG] : After processing per-item PreFilter STACK_LIMIT, eligible party members are [
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b"
+]
+```
+
+For this scenario, this is the reason both healing potions got to sent to our Tav. We can see two identical logs for `STACK_LIMIT` in this item log:
+```plaintext
+77061801 Automatic_Inventory_Manager  [DEBUG] : After processing per-item PreFilter STACK_LIMIT, eligible party members are [
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b"
+]
+77061815 Automatic_Inventory_Manager  [DEBUG] : Chose winner Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b, new winners table is:
+{
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 1,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 0,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+
+... More Logs ...
+
+77062004 Automatic_Inventory_Manager  [DEBUG] : After processing per-item PreFilter STACK_LIMIT, eligible party members are [
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b"
+]
+77062017 Automatic_Inventory_Manager  [DEBUG] : Chose winner Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b, new winners table is:
+{
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 2,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 0,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+```
+
+This results in:
+
+```plaintext
+77062027 Automatic_Inventory_Manager  [DEBUG] : Final results are: {
+	"Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b" : 2,
+	"S_Player_Gale_ad9af97d-75da-406a-ae13-7071c563f604" : 0,
+	"S_Player_Laezel_58a69333-40bf-8358-1d17-fff240d7fb12" : 0,
+	"S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679" : 0
+}
+77062035 Automatic_Inventory_Manager  [INFO] : Target Elves_Female_High_Player_6922eea6-c4e2-0600-d4bc-859f69b2273b was determined to be inventoryHolder for 2 of CONS_Potion_Healing_A_7e452640-a465-e14f-5732-aeb925874ff8
+```
+
+So our Tav, who picked up the two potions, was determined to be the best candidate for both potions as they're the only one with less than 2 of that exact potion type.
+
+</details>
 AUTHOR TODO: Execute a sample scenario in game, generate the log.txt, and walk through it. Also add a section for TRACE logging
 
 </details>
