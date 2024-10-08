@@ -898,6 +898,15 @@ Why not the Items section? That's for Entity GUIDSTRINGs - that's more for Uniqu
 
 `5729127 Automatic_Inventory_Manager  [INFO] : RootTemplate CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc0-baa05e1abd20 was found in the blacklist!`
 
+<details>
+<summary> CLICK HERE TO SEE THE GIF OF MODIFYING THE ITEMBLACKLIST </summary>
+
+Right click -> Open in new tab for better resolution
+
+![Gif of modifying the ItemBlackList](./resources/Guide%204/Modifying%20the%20ItemBlackList.gif)
+
+</details>
+
 </details>
 
 <br/>
