@@ -4,7 +4,7 @@ Configurations are generated at `%localappdata%\Larian Studios\Baldur's Gate 3\S
 
 | Property Name (case sensitive) | value(s) | default |
 |--------------|-----------|-----------|
-| ENABLED | 0 for disabled, 1 for enabled. Just disables the processing and tagging of items, configs will still be processed and synced (see SYNC_* properties) | 1 |
+| ENABLED | 0 for disabled, 1 for enabled. Just disables the processing and tagging of items, configs will still be processed | 1 |
 | LOG_LEVEL | `TRACE = 5, DEBUG = 4, INFO = 3, WARNING = 2, ERROR = 1, OFF = 0` <br/>---<br/>HIGHLY recommended to leave at INFO or below, as writing logs is extremely performance intensive and if you have any items with stack counts in the hundreds or thousands, like gold, it will appear as though your game is frozen. Only increase this if you're actively debugging an issue for a select item.<br/>---<br/>Any logs above INFO level (debug/trace) will not be logged to console, and will only be sent to the log.txt, due to the sheer amount of information.<br/>---<br/>See the [Quickstart Guide 3](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/QuickStart-Guides#3-i-want-to-understand-why-my-healing-potions-got-distributed-the-way-they-were) for an explanation of log content | 3 |
 | RESET_CONFIGS | `1` if you want to completely reinitialize, as if you had deleted the folder (but doesn't wipe out mod-added `filters\` files | 0 |
 | SORT_ITEMS_ON_FIRST_LOAD | `1` if you want to execute items when you load a campaign that hasn't had its items processed by AIM yet - once a campaign has been processed and saved, a PersistentVar will be used to prevent re-processing on every load afterwards<br/>`0` otherwise | 1 |
