@@ -886,7 +886,7 @@ Now that we have our Root, `CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc
 		"FOCUSLODESTONES",
 		"TMOG",
 		"FallenStar_Wifi_",
-		"CONS_POTION_HEALING_A_GREATER_E3B95C96-DC26-40FE-BFC0-BAA05E1ABD20"
+		"CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc0-baa05e1abd20"
 	],
 ```
 
