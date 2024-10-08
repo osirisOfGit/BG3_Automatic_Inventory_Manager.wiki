@@ -1585,6 +1585,8 @@ we could also do `"TargetSubStat": [ "Wizard" ]`, but since we're only specifyin
 <details>
 <summary> CLICK HERE FOR THE GIF VERSION OF CREATING THE PRESET </summary>
 
+Right click -> Open in New Tab for better resolution
+
 ![Gif of creating the filter](./resources/Guide%205/Creating%20the%20Javelin%20Filter.gif)
 
 </details>
