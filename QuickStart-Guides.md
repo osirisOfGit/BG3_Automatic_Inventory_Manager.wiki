@@ -876,6 +876,7 @@ Right click -> Open in new tab for better resolution
 <br/>
 
 Now that we have our Root, `CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc0-baa05e1abd20`, we'll do the following:
+
 1. Open the `ItemBlackList.json`
 2. Change the `RootTemplates` section to:
 
