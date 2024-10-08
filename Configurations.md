@@ -193,14 +193,19 @@ AIM will generate the following on initialization (remove the -- content if copy
 	"ContainerRoots" : 
 	[
 		"CONT_ISF_Container", -- ItemShipmentFramework - https://www.nexusmods.com/baldursgate3/mods/8295
-		"TUT_Chest_Potions" -- Pretty sure this is the tutorial chest
+		"TUT_Chest_Potions", -- Pretty sure this is the tutorial chest
+		-- Stuff below is from Trade with Withers Addon - Containers - https://www.nexusmods.com/baldursgate3/mods/9397
+		"DIQ_OBJ_Important_Container",
+		"DIQ_OBJ_Clothing_Container",
+		"DIQ_OBJ_Dye_Container",
+		"DIQ_OBJ_Weapon_Container",
 	],
 	"Items" : [],
 	"RootTemplates" : 
 	[
 		"FOCUSLODESTONES", -- Lodestones - https://www.nexusmods.com/baldursgate3/mods/7417
 		"TMOG", -- Transmog Enhanced - https://www.nexusmods.com/baldursgate3/mods/2922
-		"FallenStar_Wifi_" -- Wifi Potions - https://www.nexusmods.com/baldursgate3/mods/5080
+		"FallenStar_Cons_Wifi" -- Wifi Potions - https://www.nexusmods.com/baldursgate3/mods/5080
 	],
 	"Tags" : []
 }
@@ -218,7 +223,7 @@ This check is done recursively, so if you have the following ItemBlackList.json 
 	"RootTemplates" : 
 	[
 		"ALCH_Solution_Oil_Combustion-bb750807-895b-468d-81e1-4378797d11ca",
-                "Oil_Combustion"
+        "Oil_Combustion"
 	],
 	"Tags" :
 	[
