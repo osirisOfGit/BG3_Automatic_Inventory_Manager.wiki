@@ -151,20 +151,20 @@ Tags.json
     {
         "1" : 
         {
-            "CalculateStackUsing" : 
-	    {
-	        "TAGS" : 
-		[
-		    "HEALING_POTION"
-		],
-		"ROOTS" : 
-		[
-		    "UNI_CONS_Goodberry"
-		]
-	    },
-	    "CompareStrategy" : "LOWER",
-	    "TargetStat" : "STACK_AMOUNT"
-	}
+			"CalculateStackUsing" : 
+			{
+				"TAGS" : 
+				[
+					"HEALING_POTION"
+				],
+				"ROOTS" : 
+				[
+					"UNI_CONS_Goodberry"
+				]
+			},
+			"CompareStrategy" : "LOWER",
+			"TargetStat" : "STACK_AMOUNT"
+		}
     }
 },
 ```
