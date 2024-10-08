@@ -896,6 +896,7 @@ Why not the Items section? That's for Entity GUIDSTRINGs - that's more for Uniqu
 
 3. (Re)load your save, or reset via the SE console
 4. Drop the item, pick it up again - you'll see an info log for this now!
+5. If you enabled the EntityPropertyRecorder, you'll probably want to disable it - it can have a meaningful performance impact when dealing with a lot of items in a short amount of time, so if you're not using it, it's better to just disable it.
 
 `5729127 Automatic_Inventory_Manager  [INFO] : RootTemplate CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc0-baa05e1abd20 was found in the blacklist!`
 
