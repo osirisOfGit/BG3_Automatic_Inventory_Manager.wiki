@@ -758,7 +758,7 @@ The preferred way is to use the [Entity Property Recorder](https://github.com/os
 just by using the game.
 
 <details>
-<summary> CLICK HERE TO SEE HOW TO USE THE ENTITY PROPERTY RECORDER </summary>
+<summary> CLICK HERE FOR USING THE ENTITY PROPERTY RECORDER </summary>
 
 1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager`
 2. Open the `config.json` and change `"RECORD_APPLICABLE_ENTITY_PROPS" : 0,` to `"RECORD_APPLICABLE_ENTITY_PROPS" : 1,`, save the file and (re)load your save
@@ -836,6 +836,8 @@ for the purposes of this guide, we can either take the `"Value"` of the `"uuid"`
 <details>
 <summary> CLICK HERE TO SEE THE GIF OF ENABLING THE ENTITY PROPERTY RECORDER </summary>
 
+Right click -> Open in new tab for better resolution
+
 ![Gif of enabling the Entity Property Recorder](./resources/Guide%204/Using%20the%20Entity%20Property%20Recorder.gif)
 
 </details>
@@ -858,10 +860,12 @@ Comparing this to the Entity Property Recorder, we can see that the `Name` field
 
 ![Screenshot comparing GameObjectExplorer to EntityPropertyRecorder](./resources/Guide%204/GameObjectExplorer.png)
 
-We could combine the two together, making `CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc0-baa05e1abd20` (don't forget the `_` between the String and the GUID), but the ItemBlackList supports partial root searching, so we're just going to use the `String` portion, `CONS_Potion_Healing_A_Greater`
+We can combine the two together, making `CONS_Potion_Healing_A_Greater_e3b95c96-dc26-40fe-bfc0-baa05e1abd20` (don't forget the `_` between the String and the GUID)
 
 <details>
 <summary> CLICK HERE TO SEE THE GIF OF USING THE GAME OBJECT EXPLORER </summary>
+
+Right click -> Open in new tab for better resolution
 
 ![Gif of using the game object explorer](./resources/Guide%204/Using%20the%20Game%20Object%20Explorer.gif)
 
