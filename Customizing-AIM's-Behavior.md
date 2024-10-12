@@ -169,8 +169,9 @@ Tags.json
 },
 ```
 
-This calculation will respect the ItemBlackList, but not the ContainerRoots section in the [ItemBlackList](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items) - meaning, if you blacklist all items with the `FallenStar_Wifi_` RootTemplate, they won't be included in the caLculation,
+This calculation will respect the ItemBlackList, but not the ContainerRoots section in the [ItemBlackList](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items) - meaning, if you blacklist all items with the `FallenStar_Wifi_` RootTemplate, they won't be included in the calculation,
 but if you only blacklist the container `"CONT_ISF_Container"` and not `FallenStar_Wifi_`, and the wifi potions are inside the ISF container, they will still be counted.
+This behavior can be toggled via the [RESPECT_CONTAINER_BLACKLIST_FOR_CUSTOM_STACK_CALCULATIONS configuration property](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
 
 `EQUIPMENT_TYPES` and `ARMOR_TYPES` also supports the value `SELF`, to say "Use the equipment type of the item being processed to calculate the stack amount" - An example of this is in `presets\Automatic_Inventory_Manager-All-Defaults\Weapons.json`
 
@@ -249,7 +250,7 @@ Alternatively, you could do something like:
 },
 ```
 
-This way, when any item with the tag `SCROLL` is processed, it will first be run through the CompareFilter for `STACK_AMOUNT`, and if multiple party members hold the same amount of the scroll, or if nobody currently has this scroll in their inventory, then the character that has the most scrolls in their inventory will be chosenthe character that originally picked up the item will be chosen (this is done to prevent the user from having to search for the scroll if nobody currently has one in their inventory)
+This way, when any item with the tag `SCROLL` is processed, it will first be run through the CompareFilter for `STACK_AMOUNT`, and if multiple party members hold the same amount of the scroll, or if nobody currently has this scroll in their inventory, then the character that originally picked up the item will be chosen (this is done to prevent the user from having to search for the scroll if nobody currently has one in their inventory)
 
 #### RespectEligibility
 
