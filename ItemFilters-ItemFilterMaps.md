@@ -6,7 +6,7 @@ Each directory in `{PRESETS.PRESET_DIR}/{Preset Name}/` contains one or more .js
 |--------------------|---------------------------------|-----------------------------------------------------------------------------|
 | `Tags.json`        | For all items        | Human-readable tags - internally references `Ext.Entity.Tag.Tags` to translate from Human Readable (e.g. `CONSUMABLE`) to UUID via `Ext.StaticData` |
 | `Roots.json`       | For all items     | Direct rootTemplate of the item - must be a complete match                                           |
-| `RootPartial.json` | For all items | Diretct rootTemplate of the item - does partial matches (for those items that all belong to one category, but don't have a Tag or other Entity value to identify them as such, e.g. Books (WHY DO BOOKS AND SCROLLS HAVE THE SAME TAGS LARIAN щ(゜ロ゜щ))) |
+| `RootPartial.json` | For all items | Direct rootTemplate of the item - does partial matches (for those items that all belong to one category, but don't have a Tag or other Entity value to identify them as such, e.g. Books (WHY DO BOOKS AND SCROLLS HAVE THE SAME TAGS LARIAN щ(゜ロ゜щ))) |
 | `Weapons.json`     | When the item is a weapon as identified by the game's `Osi.isWeapon` function | `"ALL"`, EquipmentType, Equipable.Slot, RootTemplate                                                        |
 | `Equipment.json`   | When the item is equipable as identified by the game's `Osi.isEquipable` function - all weapons are equipment, but not all equipment is a weapon         | `"ALL"`, EquipmentType, ArmorType, Equipable.Slot, RootTemplate                                                     |
 
