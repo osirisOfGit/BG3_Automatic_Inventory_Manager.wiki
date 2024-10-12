@@ -4,8 +4,8 @@
 
 # QuickStart Guides
 
-- [Introduction](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/QuickStart-Guides.md)
-- [Understanding Terms used in the Guides](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Quickstart-Terms.md)
+- [Introduction](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/QuickStart-Guides)
+- [Understanding Terms used in the Guides](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Quickstart-Terms)
 
 ## Guides
 
