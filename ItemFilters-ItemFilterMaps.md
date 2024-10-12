@@ -1,6 +1,6 @@
 # ItemFilterMaps
 
-Each directory in `{PRESETS.PRESET_DIR}/{Preset Name}/` contains one or more .json file(s) representing Lua tables (known internally as ItemFilterMaps). AIM restricts the possible files to the following:
+Each directory in `{PRESETS.PRESET_DIR}/{Preset Name}/` contains one or more .json file(s) representing Lua tables (known internally as ItemFilterMaps) which "map" Keys to ItemFilters. AIM restricts the possible files to the following:
 
 | FileName           | When is this referenced by AIM? | Supported ItemFilter Keys (all are case-insensitive - use [EPR](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder))                                                                 |
 |--------------------|---------------------------------|-----------------------------------------------------------------------------|
