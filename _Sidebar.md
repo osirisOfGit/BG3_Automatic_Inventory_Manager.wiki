@@ -23,7 +23,6 @@
 - [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilterMaps)
   - [ItemFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilters)
     - [CompareFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-CompareFilters)
-      - [Customizing how STACK_AMOUNT filters are calculated](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-CompareFilters#customizing-how-stack_amount-is-calculated)
     - [TargetFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-TargetFilters)
     - [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-PreFilters)
 
