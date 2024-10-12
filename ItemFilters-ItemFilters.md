@@ -1,6 +1,6 @@
 # ItemFilters
 
-Every Key within an ItemFilterMap contains a list, ordered in priority with 1 being the highest priority, of instructions that "filter" down the set of possible targets down to the lowest possible amount. ItemFilters use the following JSON Schemas:
+Every Key within an ItemFilterMap contains a list of "Filters", ordered in priority with 1 being the highest priority, of instructions that determine which party member(s) are eligible to receieve the item based on the item's or party member's attributes/stats, and "PreFilters", which filter out party members that shouldn't be eligible to receieve the item regardless of whether or not they would pass the Filter(s). ItemFilters use the following JSON Schemas:
 
 ```json
 KEY: 
