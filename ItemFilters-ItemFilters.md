@@ -11,6 +11,10 @@ KEY:
         {
             COMPARE OR TARGET FILTER
         }
+    },
+    "PreFilters" :
+    {
+        ONE-TO-MANY PREFILTERS
     }
 }
 ```
@@ -25,7 +29,11 @@ KEY:
         {
             COMPARE OR TARGET FILTER
         }
-    ]
+    ],
+    "PreFilters" :
+    {
+        ONE-TO-MANY PREFILTERS
+    }
 }
 ```
 
