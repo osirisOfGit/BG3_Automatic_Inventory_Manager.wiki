@@ -9,7 +9,7 @@ KEY:
     {
         PRIORITY:
         {
-            FILTER_FIELDS
+            COMPARE OR TARGET FILTER
         }
     }
 }
@@ -23,13 +23,13 @@ KEY:
     "Filters":
     [
         {
-            FILTER_FIELDS
+            COMPARE OR TARGET FILTER
         }
     ]
 }
 ```
 
-if your filter priorities start at 1 and increase sequentially.
+if your filter priorities start at 1 and increase sequentially. ItemFilters can contain any combination of Compare or Target Filters, although see the respective pages for the nuances of this behavior.
 
 <details>
 <summary> Click here to see examples </summary>
