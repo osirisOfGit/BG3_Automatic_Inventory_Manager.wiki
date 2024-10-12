@@ -310,7 +310,7 @@ So our Tav, who picked up the two potions, was determined to be the best candida
 <br/>
 
 <details>
-<summary> PART 4: Okay, but what if nobody had any healing potions? (Trace logging, this one is a doozy. I'll improve debug logs next release so this won't be as necessary for the average user) </summary>
+<summary> PART 4: Okay, but what if nobody had any healing potions? (Trace logging - debug logs have been updated so this is less necessary for the average user, just need to update this guide) </summary>
 Lets look! If we remove all the healing potions from everyone's inventories and drop them on the ground, then just pick two up, we can see the log has changed somewhat:
 
 ```plaintext
