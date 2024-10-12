@@ -24,30 +24,7 @@ This is done for the following reasons:
 
 - Granular application - Allows the mod user to identify which categories of ItemFilterMaps they want to use from a given Preset, instead of being forced to accept the whole thing or delete parts manually (this will be improved in a future enhancement, allowing users to either use entire files as an ItemFilterMap, or put multiple ItemFilterMaps in one JSON file which will allow for more arbitrary categorization)
 - Efficiency - we can create conditional ItemFilter lookups that inspect the item being sorted and determine if there's any chance of finding an appropriate ItemFilter in a given ItemFilterMap - for example, we can use `Osi.IsWeapon` to see if we should be looking the `Weapons` ItemFilterMap
-- Granular Wildcards - thanks to the same conditional ItemFilter lookups, we can add filters that apply to that entire category of items without risking applying it to _every_ item via the ItemFilter key `ALL`. An example being the `presets\Automatic_Inventory_Manager-All-Defaults\Weapons.json` using the below to apply those filters to all weapons, but not all equipment (`presets\Automatic_Inventory_Manager-All-Defaults\Equipment.json`)
-
-```json
-"ALL" : 
-{
-    "Filters" : 
-    {
-        "100" : 
-        {
-            "CompareStrategy" : "HIGHER",
-            "TargetStat" : "WEAPON_ABILITY"
-        },
-        "101" : 
-        {
-            "CompareStrategy" : "HIGHER",
-            "TargetStat" : "WEAPON_SCORE"
-        },
-        "99" : 
-        {
-            "TargetStat" : "HAS_TYPE_EQUIPPED"
-        }
-    }
-}
-```
+- Granular Wildcards - thanks to the same conditional ItemFilter lookups, we can add filters that apply to that entire category of items without risking applying it to _every_ item via the ItemFilter key `ALL` - this applies to `Equipment` and `Weapons` ItemFilterMaps currently, although similiar behavior can be replicated in the `RootPartial` ItemFilterMap by using `_` as the key.
 
 ## Creating Custom ItemFilterMaps
 
@@ -65,7 +42,42 @@ Mod Users can create their own ItemFilterMaps using existing keys, however. The 
 
 # ItemFilters
 
-An ItemFilter is a table that represents all the instructions that the FilterProcessors must process to determine the correct target. AIM implements the following instructions
+An ItemFilter is a table that represents all the instructions that the FilterProcessors must process to determine the correct target.
+
+ItemFilters follow the following JSON Schema:
+
+```json
+{
+	KEY:
+	{
+		"Filters":
+		{
+			PRIORITY:
+			{
+				FILTER_FIELDS
+			}
+		}
+	}
+}
+```
+
+or
+
+```json
+{
+	KEY:
+	{
+		"Filters":
+		[
+			{
+				FILTER_FIELDS
+			}
+		]
+	}
+}
+```
+
+if your filter priorities start at 1 and increase sequentially. See more about priorities below.
 
 ## Filters
 
