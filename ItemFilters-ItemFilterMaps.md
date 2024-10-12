@@ -2,7 +2,7 @@
 
 Each directory in `{PRESETS.PRESET_DIR}/{Preset Name}/` contains one or more .json file(s) representing Lua tables (known internally as ItemFilterMaps). AIM restricts the possible files to the following:
 
-| FileName           | When is this referenced by AIM? | Supported Keys (all are case-insensitive - use [EPR](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder))                                                                 |
+| FileName           | When is this referenced by AIM? | Supported ItemFilter Keys (all are case-insensitive - use [EPR](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder))                                                                 |
 |--------------------|---------------------------------|-----------------------------------------------------------------------------|
 | `Tags.json`        | For all items        | Human-readable tags - e.g. `"CONSUMABLE"` |
 | `Roots.json`       | For all items     | Direct rootTemplate of the item - must be a complete match (e.g. `"WPN_Kuotoa_Javelin_A_1_8fdd7b33-6740-4d15-935c-9e54f54e16d4"`, but not `"BASE_WEAPON_Javelins_9ea3f67e-e3c6-4af3-8343-e4ddf1e196d5"`)                                           |
