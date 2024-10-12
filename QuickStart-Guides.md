@@ -2,11 +2,11 @@
 
 These guides aim to help users understand how to use and configure Automatic Inventory Manager (AIM) - they present example scenarios designed to focus on different aspects of AIM, ordered from least complicated to most complicated.
 
-Guides should ideally be read in order as they build off of each other - 
+Guides should ideally be read in order as they build off of each other -
 
 1. Guides 1 and 2 show how to navigate to AIM's Script Extender folder and modify the configs
 1. Guide 3 shows how to navigate and use the logs, plus gives an initial look at ItemFilters
-1. Guide 4 shows how to use the Entity Property Recorder 
+1. Guide 4 shows how to use the Entity Property Recorder (EPR)
 1. Guides 5-7 show how to understand and create ItemFilterMaps
 
 Use the sidebar on the right to easily navigate to different guides.
