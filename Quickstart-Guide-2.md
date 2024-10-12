@@ -1,4 +1,4 @@
-# 2: I want to use the default preset, but only for Weapons and Equipment
+# I want to use the default preset, but only for Weapons and Equipment
 
 Relevant wiki sections:
 

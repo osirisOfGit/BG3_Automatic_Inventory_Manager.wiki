@@ -4,7 +4,7 @@ These guides aim to help users understand how to use and configure Automatic Inv
 
 Guides should ideally be read in order as they build off of each other - for example, Guides 1 and 2 show how to navigate to AIM's Script Extender folder and modify the configs, and Guide 3 shows how to navigate and use the logs.
 
-Use the Pages sidebar on the right to easily navigate to different sections/guides. Guides are collapsed by default so you don't have to scroll for a million years to get back to the top. Click the obvious text to expand them.
+Use the sidebar on the right to easily navigate to different guides.
 
 Each guide includes a GIF version of the instructions for the visual learners (shoutout to [Screen2Gif](https://www.screentogif.com/)!) - however, be aware that you will still have to read a lot to actually understand what's going on.
 

@@ -1,4 +1,4 @@
-# 4: I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
+# I want AIM's Defaults for Healing Potions, but I never want it to sort Greater Healing Potions for me
 
 Relevant wiki sections:
 

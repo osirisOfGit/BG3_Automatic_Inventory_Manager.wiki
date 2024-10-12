@@ -1,6 +1,5 @@
-# 7 (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
+# (Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults
 
-<br/>
 Relevant Wiki Sections:
 
 - [Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
@@ -9,3 +8,5 @@ Relevant Wiki Sections:
 - [Compare Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#comparestrategy)
 - [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters)
 - [Customizing Stack Amount Calculations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#customizing-how-stack_amount-is-calculated)
+
+---

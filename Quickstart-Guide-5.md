@@ -1,4 +1,4 @@
-# 5: I want Javelins to go to my Wizard if nobody else has a Javelin equipped, in their inventory, or is Proficient with it, reusing AIM's defaults
+# I want Javelins to go to my Wizard if nobody else has a Javelin equipped, in their inventory, or is Proficient with it, reusing AIM's defaults
 
 Relevant Wiki Sections:
 
@@ -10,10 +10,10 @@ Relevant Wiki Sections:
 
 ---
 
-Here's where we create our first filter!
+Here's where we create our first [ItemFilter](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfilters)!
 
 <details>
-<summary> Part 1: Getting the Item information we need to make our Filter </summary>
+<summary> Part 1: Getting the Item information we need to make our ItemFilter </summary>
 For this guide, we only want our custom filter to process Javelins, so like in Guide 4, we need to know the RootTemplate right?
 
 Here's the problem: if we look in [ShinyHobo's GameObject Explorer](https://github.com/ShinyHobo/BG3-Modders-Multitool/wiki/GameObject-Explorer) again, we can see there are quite a few RootTemplates for Javelins:
@@ -278,7 +278,7 @@ So we know we can use `JAVELIN` as the key in the `Equipment` or the `Weapons` I
 <br/>
 
 <details>
-<summary> Part 2: Understanding AIM's Default Filters and how our filter should be defined </summary>
+<summary> Part 2: Understanding AIM's Default Filters and how our ItemFilter should be defined </summary>
 
 Now that we know we're going to be in the `Equipment.json` or `Weapons.json`, let's go look at what entries AIM has for those.
 
@@ -324,7 +324,7 @@ Here, we'll see .json files corresponding to each item in the `FILTERS_PRESETS` 
 
 ![Screenshot of Presets Directory matching up with FILTERS_PRESETS](./resources/Guide%205/Presets%20Directory.png)
 
-Each of these files represents an [ItemFilterMap](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps), which is a collection of [ItemFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfilters) that are mapped to Keys - the Keys that can be used are detailed by EPR, but know that all ItemFilterMaps accept Roots as keys. In this case, as revealed by EPR in Part 1, `Javelin` can be used as a key in the `Equipment` and `Weapons` ItemFilterMaps.
+Each of these files represents an [ItemFilterMap](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps), which is a collection of [ItemFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfilters) that are mapped to Keys - the Keys that can be used are detailed by EPR. In this case, as revealed by EPR in Part 1, `Javelin` can be used as a key in the `Equipment` and `Weapons` ItemFilterMaps.
 
 Let's go ahead and open both of those files up, to see what AIM is currently doing (as of AIM v2.3.0):
 
@@ -471,9 +471,9 @@ so our `"IS_ONE_OF_CLASS_OR_SUBCLASS"` CompareFilter will have the TargetSubStat
 <br/>
 
 <details>
-<summary> Part 3: Constructing our Preset and Filter </summary>
+<summary> Part 3: Constructing our Preset and ItemFilterMap </summary>
 
-In order to implement our Filter, we need to create our own Preset first, as explained by the [Presets Wiki](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets) and [Adding Custom Presets Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets). This is a fairly simple process:
+In order to implement our ItemFilter, we need to create our own Preset first, as explained by the [Presets Wiki](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets) and [Adding Custom Presets Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets). This is a fairly simple process:
 
 1. Go to `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager` and open the config.json
 2. In the `FILTERS_PRESETS` section, we'll make our own entry, so AIM knows where to find our Preset and what ItemFilterMaps are valid for it when we make it active:
@@ -528,7 +528,7 @@ We could use `ALL` here as well if we want to - in this case, it doesn't matter.
 
 ![Screenshot showing the custom preset folder and weapons.json file](./resources/Guide%205/Custom%20Preset%20Folder%20and%20File.png)
 
-5. Lets go ahead and actually construct our Filter now, per the specification of:
+5. Lets go ahead and actually construct our ItemFilter now, per the specification of:
 
 ```json
 {
@@ -563,7 +563,7 @@ so:
 }
 ```
 
-we could also do `"TargetSubStat": [ "Wizard" ]`, but since we're only specifying one value, it doesn't matter. If we were doing `Wizard` and, say, `Barbarian`, we would _have_ to do `"TargetSubStat": [ "Wizard", "Barbarian" ]`
+we could also do `"TargetSubStat": [ "Wizard" ]`, as specified by [the TargetStat definition](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#targetstat), but since we're only specifying one value, it doesn't matter. If we were doing `Wizard` and, say, `Barbarian`, we would _have_ to do `"TargetSubStat": [ "Wizard", "Barbarian" ]`
 
 6. Save our files, (re)load or reset the game, and give it a try!
 

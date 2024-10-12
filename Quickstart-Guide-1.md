@@ -1,4 +1,4 @@
-# 1: I only want AIM to handle Camp Supplies, Books, and Gold
+# I only want AIM to handle Camp Supplies, Books, and Gold
 
 Relevant wiki sections:
 

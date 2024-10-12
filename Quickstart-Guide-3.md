@@ -1,4 +1,4 @@
-# 3: I want to understand why my healing potions got distributed the way they were
+# I want to understand why my healing potions got distributed the way they were
 
 Relevant Wiki Sections:
 
