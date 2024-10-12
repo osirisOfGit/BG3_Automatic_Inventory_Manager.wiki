@@ -4,7 +4,7 @@ Each directory in `{PRESETS.PRESET_DIR}/{Preset Name}/` contains one or more .js
 
 | FileName           | When is this referenced by AIM? | Supported Keys (all are case-insensitive - use [EPR](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder))                                                                 |
 |--------------------|---------------------------------|-----------------------------------------------------------------------------|
-| `Tags.json`        | For all items        | Human-readable tags - e.g. `CONSUMABLE` |
+| `Tags.json`        | For all items        | Human-readable tags - e.g. `"CONSUMABLE"` |
 | `Roots.json`       | For all items     | Direct rootTemplate of the item - must be a complete match (e.g. `"WPN_Kuotoa_Javelin_A_1_8fdd7b33-6740-4d15-935c-9e54f54e16d4"`, but not `"BASE_WEAPON_Javelins_9ea3f67e-e3c6-4af3-8343-e4ddf1e196d5"`)                                           |
 | `RootPartial.json` | For all items | Direct rootTemplate of the item - does partial matches (for those items that all belong to one category, but don't have a Tag or other Entity value to identify them as such, e.g. `"BOOK"` (WHY DO BOOKS AND SCROLLS HAVE THE SAME TAGS LARIAN щ(゜ロ゜щ)))|
 | `Weapons.json`     | When the item is a weapon as identified by the game's `Osi.isWeapon` function | `"ALL"`, EquipmentType (e.g. `"Javelin"`), Equipable.Slot (e.g. `"Melee Main Weapon"`), RootTemplate (same as `Roots.json`)                                                        |
