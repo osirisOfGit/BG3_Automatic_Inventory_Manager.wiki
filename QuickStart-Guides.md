@@ -22,7 +22,7 @@ Prerequisites:
 
 ## A note about Mod Configuration Menu (MCM)
 
-AIM v2.4.0 introduces optional [MCM](https://www.nexusmods.com/baldursgate3/mods/9162) integration for all non-preset related config.json configurations - Preset support will need customization outside of what MCM natively supports, so that's on the roadmap, but I highly recommend it even in its current state as it makes changing logging levels, enabling EPR, and enabling other features much, much simpler.
+AIM v2.4.0 introduces optional [MCM](https://www.nexusmods.com/baldursgate3/mods/9162) integration for all non-preset related config.json configurations - Preset support will need customization outside of what MCM natively supports, so that's on the roadmap, but I highly recommend it even in its current state as it makes changing logging levels, enabling EPR, and enabling other features much, much simpler, since you don't need to interact with the .json files or reload your saves/reset in the SE console.
 
 The following guides will still show changing values via the config.json, as that's still actively supported and MCM does a really good job of being intuitive, but be aware that anything unrelated to Preset configuration can be done in either the config.json or the MCM UI.
 
