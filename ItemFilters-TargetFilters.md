@@ -12,12 +12,12 @@ For example, `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` contai
 ```json
 "CAMPSUPPLIES" : 
 {
-	"Filters" : 
-	[
-		{
-			"Target" : "camp"
-		}
-	]
+    "Filters" : 
+    [
+        {
+            "Target" : "camp"
+        }
+    ]
 }
 ```
 
@@ -28,17 +28,17 @@ Alternatively, you could do something like:
 ```json
 "SCROLL" : 
 {
-	"Filters" : 
-	[
-		{
-			"CompareStrategy" : "HIGHER",
-			"TargetStat" : "STACK_AMOUNT"
-		},
-		{
-			"Target" : "originalTarget"
-		}
-	]
-},
+    "Filters" : 
+    [
+        {
+            "CompareStrategy" : "HIGHER",
+            "TargetStat" : "STACK_AMOUNT"
+        },
+        {
+            "Target" : "originalTarget"
+        }
+    ]
+}
 ```
 
 This way, when any item with the tag `SCROLL` is processed, it will first be run through the CompareFilter for `STACK_AMOUNT`, and if multiple party members hold the same amount of the scroll, or if nobody currently has this scroll in their inventory, then the character that originally picked up the item will be chosen (this is done to prevent the user from having to search for the scroll if nobody currently has one in their inventory)
@@ -50,22 +50,22 @@ If you want a targetFilter that sends any items with the root `ALCH_Solution_Eli
 ```json
 "ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0" : 
 {
-   "PreFilters" : 
-   {
-	   "STACK_LIMIT" : 2
-   },
-   "Filters" : 
-   {
-	   "1": {
-		   "Target" : "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
-		   "RespectEligibility": "true"
-	   },
-	   "2": {
-		   "CompareStrategy" : "LOWER",
-		   "TargetStat" : "STACK_AMOUNT"
-	   },
-   }
-},
+    "PreFilters" : 
+    {
+        "STACK_LIMIT" : 2
+    },
+    "Filters" : 
+    {
+        "1": {
+            "Target" : "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+            "RespectEligibility": "true"
+        },
+        "2": {
+            "CompareStrategy" : "LOWER",
+            "TargetStat" : "STACK_AMOUNT"
+        }
+    }
+}
 ```
 
 The inclusion of `RespectEligibility` makes it so Shadowheart is no longer the sole recipient of the item after she receives 2 of them, spreading them out across the rest of the party until everyone has 2, at which point she will start receiving them again. If you remove `RespectEligibility`, Shadowheart will always receive the item, no matter what.  
