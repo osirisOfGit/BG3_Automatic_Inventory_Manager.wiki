@@ -5,6 +5,8 @@ Relevant wiki sections:
 - [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
 - [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets)
 
+---
+
 This preset will do the following:
 
 - Send all items tagged with `CAMPSUPPLIES` to the camp chest
