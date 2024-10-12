@@ -4,7 +4,7 @@ Relevant wiki sections:
 
 - [Configuration](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations)
 - [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
-- [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps)
+- [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilterMaps)
 
 ---
 
@@ -34,7 +34,7 @@ Relevant wiki sections:
 			],
 ```
 
-The `FILTERS_PRESETS` shows all the available presets that can be used (hindsight 20/20 on the naming), and which [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps) can be loaded from them. Using the value `ALL` tells AIM that you want every ItemFilterMap within that preset.
+The `FILTERS_PRESETS` shows all the available presets that can be used (hindsight 20/20 on the naming), and which [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilterMaps) can be loaded from them. Using the value `ALL` tells AIM that you want every ItemFilterMap within that preset.
 
 4. In the `ACTIVE_PRESETS` section, replace `ALL` with `"Weapons","Equipment"`
 

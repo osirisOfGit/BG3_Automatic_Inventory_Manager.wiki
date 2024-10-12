@@ -3,8 +3,8 @@
 Relevant Wiki Sections:
 
 - [Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
-- [Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#filters)
-- [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters)
+- [ItemFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilters)
+- [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-PreFilters)
 
 ---
 
@@ -242,8 +242,8 @@ For now, we need to know the following points:
 	],
 ```
 
-- Prefilters are run before Filters, and come in two varieties - Per-Stack and Per-Item. The [PreFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters) lists `STACK_LIMIT` as a per-item PreFilter, so this will be executed twice, since there are 2 items in the stack (`|itemStackSize| = 2`)
-- All items are automatically run with the `ENCUMBRANCE` per-item PreFilter, as specified by [PreFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters) (Author TODO: Add this earlier, so it shows up in the log)
+- Prefilters are run before Filters, and come in two varieties - Per-Stack and Per-Item. The [PreFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-PreFilters) lists `STACK_LIMIT` as a per-item PreFilter, so this will be executed twice, since there are 2 items in the stack (`|itemStackSize| = 2`)
+- All items are automatically run with the `ENCUMBRANCE` per-item PreFilter, as specified by [PreFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-PreFilters) (Author TODO: Add this earlier, so it shows up in the log)
 
 </details>
 

@@ -6,11 +6,11 @@ Relevant Wiki Sections:
 - [Entity Property Recorder](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder)
 - [Adding Custom Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets)
 - [Customizing Preset Loading](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
-- [Compare Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#comparestrategy)
+- [Compare Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-CompareFilters#comparestrategy)
 
 ---
 
-Here's where we create our first [ItemFilter](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfilters)!
+Here's where we create our first [ItemFilter](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilters)!
 
 <details>
 <summary> Part 1: Getting the Item information we need to make our ItemFilter </summary>
@@ -20,7 +20,7 @@ Here's the problem: if we look in [ShinyHobo's GameObject Explorer](https://gith
 
 ![Screenshot showing different types of javelins](./resources/Guide%205/Types%20of%20Javelins.png)
 
-As we mentioned in the [Terms Section](#understanding-terms-used-by-this-guide), AIM only looks at the immediate RootTemplate of the item being processed, but RootTemplates can have RootTemplates - AIM could implement recursive template checking, but that's a pain and not particularly reliable, especially when you add mods into the mix (which aren't required to adhere Larian's naming scheme for items, AFAIK (as far as I know) - they have to be valid GUIDSTRINGs, but I could make a javelin with the Root `AIM_Goblins_ShortSpear_{GUID}` and not inherit from the other Javelin Roots). Is there a better way? Let's check the Entity Property Recorder (EPR):
+As we mentioned in the [Terms Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Quickstart-Terms), AIM only looks at the immediate RootTemplate of the item being processed, but RootTemplates can have RootTemplates - AIM could implement recursive template checking, but that's a pain and not particularly reliable, especially when you add mods into the mix (which aren't required to adhere Larian's naming scheme for items, AFAIK (as far as I know) - they have to be valid GUIDSTRINGs, but I could make a javelin with the Root `AIM_Goblins_ShortSpear_{GUID}` and not inherit from the other Javelin Roots). Is there a better way? Let's check the Entity Property Recorder (EPR):
 
 <details>
 <summary>CLICK HERE TO SEE EPR ENTRY FOR A BASIC JAVELIN </summary>
@@ -324,21 +324,21 @@ Here, we'll see .json files corresponding to each item in the `FILTERS_PRESETS` 
 
 ![Screenshot of Presets Directory matching up with FILTERS_PRESETS](./resources/Guide%205/Presets%20Directory.png)
 
-Each of these files represents an [ItemFilterMap](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps), which is a collection of [ItemFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfilters) that are mapped to Keys - the Keys that can be used are detailed by EPR. In this case, as revealed by EPR in Part 1, `Javelin` can be used as a key in the `Equipment` and `Weapons` ItemFilterMaps.
+Each of these files represents an [ItemFilterMap](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilterMaps), which is a collection of [ItemFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilters) that are mapped to Keys - the Keys that can be used are detailed by EPR. In this case, as revealed by EPR in Part 1, `Javelin` can be used as a key in the `Equipment` and `Weapons` ItemFilterMaps.
 
 Let's go ahead and open both of those files up, to see what AIM is currently doing (as of AIM v2.3.0):
 
 ![Screenshot of the Weapons and Equipment ItemFilterMaps](./resources/Guide%205/Weapons%20and%20Equipment%20ItemFilterMaps.png)
 
-Pretty straightforward right? As detailed in the [ItemFilterMaps Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps), Equipment and Weapons ItemFilterMaps are able to use `ALL` as a key, because we can just call the internal game function `Osi.IsEquipable` and `Osi.IsWeapon` to determine if we should be loading these filters for a given item - this way, we can define a set of filters that work for an extremely broad spectrum of items, since AIM will inspect an item's relevant properties as it's run through each filter.
+Pretty straightforward right? As detailed in the [ItemFilterMaps Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilterMaps), Equipment and Weapons ItemFilterMaps are able to use `ALL` as a key, because we can just call the internal game function `Osi.IsEquipable` and `Osi.IsWeapon` to determine if we should be loading these filters for a given item - this way, we can define a set of filters that work for an extremely broad spectrum of items, since AIM will inspect an item's relevant properties as it's run through each filter.
 
-So, how do we understand what these filters are doing, especially in the context of Javelins? We can read about each specific filter in the [Compare Filters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#compare-filters), but if we're wanting to confirm the order of these filters, and that they're even used for Javelins, we can go ahead and enable Debug logs (as shown in guide 3) and compare the log against the ItemFilterMaps:
+So, how do we understand what these filters are doing, especially in the context of Javelins? We can read about each specific filter in the [Compare Filters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-CompareFilters), but if we're wanting to confirm the order of these filters, and that they're even used for Javelins, we can go ahead and enable Debug logs (as shown in guide 3) and compare the log against the ItemFilterMaps:
 
 ![Screenshot comparing the Javelin Debug Log to the ItemFilterMaps](./resources/Guide%205/Comparing%20debug%20log%20to%20ItemFilterMaps.png)
 
-As covered in Guide 3, Filters are executed sequentially, and Filters can have arbitrary prioriites (1 being the highest priority), as covered in the [Filters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#filters), so if we're wanting to send our Javelins to our Wizard only if nobody else has one on them or is proficient with them, we now know our Filter can be defined with any priority between 53 and 90.
+As covered in Guide 3, Filters are executed sequentially, and Filters can have arbitrary prioriites (1 being the highest priority), as covered in the [ItemFilters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-ItemFilters), so if we're wanting to send our Javelins to our Wizard only if nobody else has one on them or is proficient with them, we now know our Filter can be defined with any priority between 53 and 90.
 
-Referencing the [Compare Filters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#targetstat) again, we can also determine that the `IS_ONE_OF_CLASS_OR_SUBCLASS` CompareFilter will allow us to choose our Wizard as the winner when that particular filter is run. How do we know what value to use for this? Entity Property Recorder! It records every party member on level load or when they join the party, so let's look at Gale, since he's a wizard:
+Referencing the [Compare Filters Wiki Section](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-CompareFilters#targetstat) again, we can also determine that the `IS_ONE_OF_CLASS_OR_SUBCLASS` CompareFilter will allow us to choose our Wizard as the winner when that particular filter is run. How do we know what value to use for this? Entity Property Recorder! It records every party member on level load or when they join the party, so let's look at Gale, since he's a wizard:
 
 <details>
 <summary> CLICK HERE FOR GALE'S EPR RECORD </summary>
@@ -563,7 +563,7 @@ so:
 }
 ```
 
-we could also do `"TargetSubStat": [ "Wizard" ]`, as specified by [the TargetStat definition](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#targetstat), but since we're only specifying one value, it doesn't matter. If we were doing `Wizard` and, say, `Barbarian`, we would _have_ to do `"TargetSubStat": [ "Wizard", "Barbarian" ]`
+we could also do `"TargetSubStat": [ "Wizard" ]`, as specified by [the TargetStat definition](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-CompareFilters#targetstat), but since we're only specifying one value, it doesn't matter. If we were doing `Wizard` and, say, `Barbarian`, we would _have_ to do `"TargetSubStat": [ "Wizard", "Barbarian" ]`
 
 6. Save our files, (re)load or reset the game, and give it a try!
 
