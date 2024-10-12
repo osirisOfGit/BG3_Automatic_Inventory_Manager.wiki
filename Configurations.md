@@ -1,5 +1,7 @@
 Configurations are generated at `%localappdata%\Larian Studios\Baldur's Gate 3\Script Extender\Automatic_Inventory_Manager` - this contains the config.json, log.txt, and all the presets.
 
+v2.4.0 also provides optional integration with [Mod Configuration Menu](https://www.nexusmods.com/baldursgate3/mods/9162) - all the following configurations except for Presets are supported through MCM, with built-in descriptions and slightly more readable names, so it's highly recommended you at least check it out!
+
 # Available Configurations
 
 | Property Name (case sensitive) | value(s) | default |
