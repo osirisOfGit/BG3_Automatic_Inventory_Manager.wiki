@@ -222,20 +222,11 @@ This check is done recursively, so if you have the following ItemBlackList.json 
 
 ```json
 {
-	"Items" : [],
-	"RootTemplates" : 
-	[
-		"ALCH_Solution_Oil_Combustion-bb750807-895b-468d-81e1-4378797d11ca",
-        "Oil_Combustion"
-	],
-	"Tags" :
-	[
-		"UNDESIRABLE_TAG"
-	],
-	"ContainerRoots" : 
-	[
-		"TUT_Chest_Potions"
-	],
+    ...
+    "ContainerRoots" : 
+    [
+        "TUT_Chest_Potions"
+    ],
 }
 ```
 
