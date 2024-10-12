@@ -18,16 +18,6 @@
 1. [(Future Guide): I want all Healing Potions to go to Karlach, only using AIM's defaults if she isn't in my party](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Quickstart-Guide-6)
 1. [(Future Guide): I want all Healing Items to go to my melee classes, without using any of AIM's defaults](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Quickstart-Guide-7)
 
-# Configurations
-
-- [Available Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
-- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets)
-  - [Customizing Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#preset-customization)
-    - [Customizing Which and How Presets are Loaded](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
-  - [Adding Custom Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets)
-- [Blacklisting Items and Containers](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items)
-- [Entity Property Recorder](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder)
-
 # Customizing AIM through ItemFilters
 
 - [ItemFilterMaps](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#itemfiltermaps)
@@ -39,3 +29,13 @@
   - [TargetFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#targetfilters)
     - [RespectEligibility](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#respecteligibility)
   - [PreFilters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Customizing-AIM's-Behavior#prefilters)
+
+# Configurations
+
+- [Available Configurations](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#available-configurations)
+- [Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#presets)
+  - [Customizing Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#preset-customization)
+    - [Customizing Which and How Presets are Loaded](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#customizing-preset-loading)
+  - [Adding Custom Presets](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#adding-custom-presets)
+- [Blacklisting Items and Containers](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#blacklisting-items)
+- [Entity Property Recorder](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder)
