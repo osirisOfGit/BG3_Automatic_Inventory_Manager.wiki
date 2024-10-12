@@ -27,26 +27,26 @@ This is done for the following reasons:
 - Granular Wildcards - thanks to the same conditional ItemFilter lookups, we can add filters that apply to that entire category of items without risking applying it to _every_ item via the ItemFilter key `ALL`. An example being the `presets\Automatic_Inventory_Manager-All-Defaults\Weapons.json` using the below to apply those filters to all weapons, but not all equipment (`presets\Automatic_Inventory_Manager-All-Defaults\Equipment.json`)
 
 ```json
- "ALL" : 
- {
-  "Filters" : 
-  {
-   "100" : 
-   {
-    "CompareStrategy" : "HIGHER",
-    "TargetStat" : "WEAPON_ABILITY"
-   },
-   "101" : 
-   {
-    "CompareStrategy" : "HIGHER",
-    "TargetStat" : "WEAPON_SCORE"
-   },
-   "99" : 
-   {
-    "TargetStat" : "HAS_TYPE_EQUIPPED"
-   }
-  }
- }
+"ALL" : 
+{
+    "Filters" : 
+    {
+        "100" : 
+        {
+            "CompareStrategy" : "HIGHER",
+            "TargetStat" : "WEAPON_ABILITY"
+        },
+        "101" : 
+        {
+            "CompareStrategy" : "HIGHER",
+            "TargetStat" : "WEAPON_SCORE"
+        },
+        "99" : 
+        {
+            "TargetStat" : "HAS_TYPE_EQUIPPED"
+        }
+    }
+}
 ```
 
 ## Creating Custom ItemFilterMaps
@@ -103,23 +103,23 @@ Can be `LOWER` or `HIGHER`
 For example, `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` contains the following entry:
 
 ```json
- "LOCKPICKS" : 
- {
-  "Filters" : 
-  {
-   "1" : 
-   {
-    "CompareStrategy" : "HIGHER",
-    "TargetStat" : "SKILL_TYPE",
-    "TargetSubStat" : "SleightOfHand"
-   },
-   "2" : 
-   {
-    "CompareStrategy" : "HIGHER",
-    "TargetStat" : "STACK_AMOUNT"
-   }
-  }
- },
+"LOCKPICKS" : 
+{
+    "Filters" : 
+    {
+        "1" : 
+        {
+            "CompareStrategy" : "HIGHER",
+            "TargetStat" : "SKILL_TYPE",
+            "TargetSubStat" : "SleightOfHand"
+        },
+        "2" : 
+        {
+            "CompareStrategy" : "HIGHER",
+            "TargetStat" : "STACK_AMOUNT"
+        }
+    }
+},
 ```
 
 This uses two CompareFilters: the highest priority is Skill Type, the second highest is Stack Amount. When an item using the `LOCKPICKS` tag is picked up, it will be processed by a FilterProcessor using this filter, which will first find the party member(s) with the highest SleightOfHand skill value - if multiple party members have the same highest value, then the amount of lockpicks in each party member's inventory will be compared and a winner chosen based on that.
@@ -151,20 +151,20 @@ Tags.json
     {
         "1" : 
         {
-			"CalculateStackUsing" : 
-			{
-				"TAGS" : 
-				[
-					"HEALING_POTION"
-				],
-				"ROOTS" : 
-				[
-					"UNI_CONS_Goodberry"
-				]
-			},
-			"CompareStrategy" : "LOWER",
-			"TargetStat" : "STACK_AMOUNT"
-		}
+            "CalculateStackUsing" : 
+            {
+                "TAGS" : 
+                [
+                    "HEALING_POTION"
+                ],
+                "ROOTS" : 
+                [
+                    "UNI_CONS_Goodberry"
+                ]
+            },
+            "CompareStrategy" : "LOWER",
+            "TargetStat" : "STACK_AMOUNT"
+        }
     }
 },
 ```
@@ -184,24 +184,24 @@ Grouping together similar types of armor/equipment will require more granular fi
 Equipment.json
 
 {
-	"ChainShirt" : 
-	{
-		"Filters" : 
-		{
-			"1" : 
-			{
-				"CalculateStackUsing" : 
-				{
-					"ARMOR_TYPES" : 
-					[
-						"SELF", "ScaleMail", "HalfPlate"
-					]
-				},
-				"CompareStrategy" : "HIGHER",
-				"TargetStat" : "STACK_AMOUNT"
-			}
-		}
-	}
+    "ChainShirt" : 
+    {
+        "Filters" : 
+        {
+            "1" : 
+            {
+                "CalculateStackUsing" : 
+                {
+                    "ARMOR_TYPES" : 
+                    [
+                        "SELF", "ScaleMail", "HalfPlate"
+                    ]
+                },
+                "CompareStrategy" : "HIGHER",
+                "TargetStat" : "STACK_AMOUNT"
+            }
+        }
+    }
 }
 ```
 
@@ -221,12 +221,12 @@ For example, `presets\Automatic_Inventory_Manager-All-Defaults\Tags.json` contai
 ```json
 "CAMPSUPPLIES" : 
 {
-	"Filters" : 
-	[
-		{
-			"Target" : "camp"
-		}
-	]
+    "Filters" : 
+    [
+        {
+            "Target" : "camp"
+        }
+    ]
 }
 ```
 
@@ -237,16 +237,16 @@ Alternatively, you could do something like:
 ```json
 "SCROLL" : 
 {
-	"Filters" : 
-	[
-		{
-			"CompareStrategy" : "HIGHER",
-			"TargetStat" : "STACK_AMOUNT"
-		},
-		{
-			"Target" : "originalTarget"
-		}
-	]
+    "Filters" : 
+    [
+        {
+            "CompareStrategy" : "HIGHER",
+            "TargetStat" : "STACK_AMOUNT"
+        },
+        {
+            "Target" : "originalTarget"
+        }
+    ]
 },
 ```
 
@@ -257,24 +257,24 @@ This way, when any item with the tag `SCROLL` is processed, it will first be run
 If you want a targetFilter that sends any items with the root `ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0` to either Shadowheart or the party member with the lowest stack, with a stack limit prefilter, that would look like
 
 ```json
- "ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0" : 
- {
-  	"PreFilters" : 
-  	{
-   		"STACK_LIMIT" : 2
-  	},
-  	"Filters" : 
-  	{
-   	    "1": {
-    		"Target" : "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
-    		"RespectEligibility": "true"
-   	    },
-   	    "2": {
-    		"CompareStrategy" : "LOWER",
-    		"TargetStat" : "STACK_AMOUNT"
-   	    },
-	}
- },
+"ALCH_Solution_Elixir_Meditation_Greater_8c7656f5-507a-4cee-8e15-320c968539f0" : 
+{
+   "PreFilters" : 
+   {
+       "STACK_LIMIT" : 2
+   },
+   "Filters" : 
+   {
+       "1": {
+           "Target" : "S_Player_ShadowHeart_3ed74f06-3c60-42dc-83f6-f034cb47c679",
+           "RespectEligibility": "true"
+       },
+       "2": {
+           "CompareStrategy" : "LOWER",
+           "TargetStat" : "STACK_AMOUNT"
+       },
+   }
+},
 ```
 
 The inclusion of `RespectEligibility` makes it so Shadowheart is no longer the sole recipient of the item after she receives 2 of them, spreading them out across the rest of the party until everyone has 2, at which point she will start receiving them again. If you remove `RespectEligibility`, Shadowheart will always receive the item, no matter what.  
