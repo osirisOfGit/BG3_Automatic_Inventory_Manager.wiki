@@ -16,8 +16,8 @@ Can be `LOWER` or `HIGHER`
 | WEAPON_SCORE               | Using Osi.WeaponScore, does some math, I have no idea.                           | Required: `CompareStrategy`  |
 | WEAPON_ABILITY             | As dictated by the item, i.e. Strength or Dexterity                              | Required: `CompareStrategy`  |
 | HAS_TYPE_EQUIPPED          | Checks if the party member has the same type of weapon/armor/general equipment equipped as the equipment that was picked up| None                         |
-| SKILL_TYPE                 | Character skills, such as `SleightOfHand`, `Althetics`, etc.| Required: `TargetSubStat` [(SkillId)](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L804)<br/>Required: `CompareStrategy`      |
-| ABILITY_STAT               | Character stats, such as `Strength`, `Dexterity`, etc.| Required: `TargetSubStat` [(AbilityId)](https://github.com/Norbyte/bg3se/blob/main/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L684)<br/>Required: `CompareStrategy`    |
+| SKILL_TYPE                 | Character skills, such as `SleightOfHand`, `Althetics`, etc.| Required: `TargetSubStat` [(SkillId)](https://github.com/Norbyte/bg3se/blob/952a11388cb96276dcda0d6593cb0e8f155c0fb0/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L897)<br/>Required: `CompareStrategy`      |
+| ABILITY_STAT               | Character stats, such as `Strength`, `Dexterity`, etc.| Required: `TargetSubStat` [(AbilityId)](https://github.com/Norbyte/bg3se/blob/952a11388cb96276dcda0d6593cb0e8f155c0fb0/BG3Extender/IdeHelpers/ExtIdeHelpers.lua#L775)<br/>Required: `CompareStrategy`    |
 | ARMOR_CLASS                | Armor class of the party member                                             | Required: `CompareStrategy`       |
 | IS_ONE_OF_CLASS_OR_SUBCLASS| Does what you think                                     | Required: `TargetSubStat` - accepts `"a single value"` or a `["Array", "Of", "Values"]`. Heavily recommend using [Entity Property Recorder](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/Configurations#entity-property-recorder) to identify the values for this                        |
 
