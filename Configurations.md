@@ -185,7 +185,7 @@ Example (right-click -> open image in new tab for better view):
 
 # Blacklisting Items
 
-An `ItemBlackList.json` file is generated alongside the `config.json` - this file allows mod users and third-party mods to add Item and RootTemplate UUIDs (partial or full) that should be ignored by AIM in all circumstances. AIM generates initial values on first load, but will never reset this file (so any customizations will be preserved), and will handle merging entries created by mod users and third-party mods (removing duplicates).
+An `ItemBlackList.json` file is generated alongside the `config.json` - this file allows mod users and third-party mods to add Item and RootTemplate UUIDs (partial or full), or human-readable tags, that should be ignored by AIM in all circumstances. AIM generates initial values on first load, but will never reset this file (so any customizations will be preserved), and will handle merging entries created by mod users and third-party mods (removing duplicates).
 
 All values are checked in a case-insensitive manner (as of v2.3.0).
 
@@ -216,7 +216,7 @@ AIM will generate the following on initialization (remove the -- content if copy
 
 If there are any other common items that should be blacklisted, drop a comment in [Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/6163?tab=posts)!
 
-As of v2.3.0, you can also blacklist Containers that shouldn't have their items sorted using `ContainerRoots` (accepts full and partial rootTemplate values) - this is checked whenever an item is being evaluated as eligible for sorting - for example, when it was just added to the inventory, or is in the inventory of a character that just joined the party.
+As of v2.3.0, you can also blacklist Containers that shouldn't have their items processed using `ContainerRoots` (accepts full and partial rootTemplate values) - this is checked whenever an item is being evaluated as eligible for processing - for example, when it was just added to the inventory, or is in the inventory of a character that just joined the party.
 
 This check is done recursively, so if you have the following ItemBlackList.json entry:
 
