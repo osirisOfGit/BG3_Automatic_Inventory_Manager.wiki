@@ -8,7 +8,7 @@ Can be `LOWER` or `HIGHER`
 
 ## TargetStat
 
-| Possible Values            | Description                                                                      | Additional Fields            |
+| Supported Values            | Description                                                                      | Additional Fields            |
 |----------------------------|-----------------------------------------------------------------------------     |------------------------------|
 | HEALTH_PERCENTAGE          | Health percentage of the party member                                            | Required: `CompareStrategy`  |
 | STACK_AMOUNT               | The amount of **that item's template**, not the original criteria, i.e. tag      | Required: `CompareStrategy`, <br/>Optional: `CalculateStackUsing`, which changes how the stack amount is calculated using any combination of `TAGS`, `ROOTS` (full or partial), `ARMOR_TYPES`, and `EQUIPMENT_TYPES`. See [Customizing how STACK_AMOUNT is calculated](#customizing-how-stack_amount-is-calculated) |
