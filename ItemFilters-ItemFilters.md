@@ -19,7 +19,7 @@ KEY:
 }
 ```
 
-or
+or if your filter priorities start at 1 and increase sequentially:
 
 ```json
 KEY: 
@@ -37,7 +37,7 @@ KEY:
 }
 ```
 
-if your filter priorities start at 1 and increase sequentially. ItemFilters can contain any combination of Compare or Target Filters, although see [Target Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-TargetFilters) for nuances of this behavior.
+ItemFilters can contain any combination of Compare or Target Filters, although see [Target Filters](https://github.com/osirisOfGit/BG3_Automatic_Inventory_Manager/wiki/ItemFilters-TargetFilters) for nuances of this behavior.
 
 <details>
 <summary> Click here to see examples </summary>
