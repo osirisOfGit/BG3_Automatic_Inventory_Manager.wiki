@@ -1,5 +1,7 @@
 # Introduction
 
+This page can be reached via <https://tinyurl.com/aim-quickstart> - Nexus Mods homepage is [Automatic Inventory Manager (AIM)](https://www.nexusmods.com/baldursgate3/mods/6163)
+
 These guides aim to help users understand how to use and configure Automatic Inventory Manager (AIM) - they present example scenarios designed to focus on different aspects of AIM, ordered from least complicated to most complicated.
 
 Guides should ideally be read in order as they build off of each other -
